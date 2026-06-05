@@ -77,7 +77,7 @@ Las 5 preguntas de negocio que este portafolio responde con datos:
 ## Roadmap del portafolio
 
 - [x] Fase 1 · Infraestructura y base de datos
-- [ ] Fase 2 · DDL: 37 tablas con constraints e índices
+- [x] Fase 2 · DDL: 37 tablas con constraints e índices
 - [ ] Fase 3 · Datos sintéticos coherentes con Python
 - [ ] Fase 4 · Views analíticas en SQL
 - [ ] Fase 5 · Dashboard en Power BI

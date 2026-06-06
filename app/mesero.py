@@ -7,6 +7,9 @@ def mostrar_mesero():
     elif st.session_state.vista == "nueva_comanda":
         from comanda import mostrar_nueva_comanda
         mostrar_nueva_comanda()
+    elif st.session_state.vista == "comanda":
+        from cobrar import mostrar_cobrar
+        mostrar_cobrar()
     else:
         _mostrar_mesas()
 
@@ -142,3 +145,4 @@ def _validar_credenciales(email, password):
     except Exception as e:
         st.error(f"Error de BD: {e}")
         return None
+

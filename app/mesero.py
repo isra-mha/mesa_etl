@@ -1,21 +1,99 @@
 import streamlit as st
-import sys
-import os
-sys.path.append(os.path.dirname(__file__))
 from db import get_connection
 
 def mostrar_mesero():
     if not st.session_state.usuario:
         _mostrar_form_login()
+    elif st.session_state.vista == "nueva_comanda":
+        from comanda import mostrar_nueva_comanda
+        mostrar_nueva_comanda()
     else:
-        st.markdown(f"# Hola, {st.session_state.usuario['nombre']} 👋")
-        st.markdown(f"**Rol:** {st.session_state.rol}")
-        st.markdown("<br>", unsafe_allow_html=True)
-        if st.button("← Cerrar sesión"):
-            st.session_state.usuario = None
-            st.session_state.rol = None
-            st.session_state.flujo = None
-            st.rerun()
+        _mostrar_mesas()
+
+def _mostrar_mesas():
+    nombre = st.session_state.usuario['nombre']
+    rol    = st.session_state.rol
+
+    st.markdown(f"### 🍽️ Mesa — {nombre}")
+    st.markdown(f"*{rol.capitalize()} · Mesa Angelópolis*")
+    st.markdown("---")
+
+    try:
+        conn   = get_connection()
+        cursor = conn.cursor()
+        cursor.execute("""
+            SELECT 
+                m.id_mesa,
+                m.numero,
+                m.capacidad,
+                CASE 
+                    WHEN c.id_comanda IS NOT NULL THEN 'ocupada'
+                    ELSE 'disponible'
+                END AS estado,
+                c.id_comanda,
+                c.estado AS estado_comanda
+            FROM operacion.mesa m
+            LEFT JOIN operacion.comanda c 
+                ON m.id_mesa = c.id_mesa 
+                AND c.estado NOT IN ('cobrada', 'cerrada')
+            WHERE m.id_sucursal = '00000000-0000-0000-0000-000000000020'
+              AND m.activa = 1
+            ORDER BY m.numero
+        """)
+        mesas = cursor.fetchall()
+        conn.close()
+    except Exception as e:
+        st.error(f"Error cargando mesas: {e}")
+        return
+
+    st.markdown("#### Mesas")
+    cols = st.columns(4)
+
+    for i, mesa in enumerate(mesas):
+        id_mesa, numero, capacidad, estado, id_comanda, estado_comanda = mesa
+        col = cols[i % 4]
+
+        with col:
+            if estado == "disponible":
+                st.markdown(
+                    f'<div class="mesa-card">'
+                    f'<strong>Mesa {numero}</strong><br>'
+                    f'<small>👥 {capacidad} personas</small><br>'
+                    f'<small>🟢 Disponible</small>'
+                    f'</div>',
+                    unsafe_allow_html=True
+                )
+                if st.button(f"Abrir", key=f"abrir_{numero}"):
+                    st.session_state.mesa_seleccionada = {
+                        'id': str(id_mesa),
+                        'numero': numero
+                    }
+                    st.session_state.vista = "nueva_comanda"
+                    st.rerun()
+            else:
+                st.markdown(
+                    f'<div class="mesa-card-ocupada">'
+                    f'<strong>Mesa {numero}</strong><br>'
+                    f'<small>👥 {capacidad} personas</small><br>'
+                    f'<small>🔴 {estado_comanda}</small>'
+                    f'</div>',
+                    unsafe_allow_html=True
+                )
+                if st.button(f"Ver", key=f"ver_{numero}"):
+                    st.session_state.mesa_seleccionada = {
+                        'id': str(id_mesa),
+                        'numero': numero,
+                        'comanda': str(id_comanda)
+                    }
+                    st.session_state.vista = "comanda"
+                    st.rerun()
+
+    st.markdown("---")
+    if st.button("← Cerrar sesión"):
+        st.session_state.usuario = None
+        st.session_state.rol     = None
+        st.session_state.flujo   = None
+        st.rerun()
 
 def _mostrar_form_login():
     st.markdown("<br>", unsafe_allow_html=True)
@@ -47,10 +125,10 @@ def _validar_credenciales(email, password):
         conn   = get_connection()
         cursor = conn.cursor()
         cursor.execute("""
-    SELECT id_usuario, nombre, email, rol
-    FROM plataforma.usuario
-    WHERE email = ? AND password_hash LIKE ? AND activo = 1
-""", email, password)
+            SELECT id_usuario, nombre, email, rol
+            FROM plataforma.usuario
+            WHERE email = ? AND password_hash LIKE ? AND activo = 1
+        """, email, password)
         row = cursor.fetchone()
         conn.close()
         if row:

@@ -18,6 +18,10 @@ if "rol" not in st.session_state:
     st.session_state.rol = None
 if "flujo" not in st.session_state:
     st.session_state.flujo = None
+if "mesa_seleccionada" not in st.session_state:
+    st.session_state.mesa_seleccionada = None
+if "vista" not in st.session_state:
+    st.session_state.vista = None
 
 if st.session_state.flujo is None:
     login.mostrar_login()

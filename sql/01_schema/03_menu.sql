@@ -181,7 +181,8 @@ CREATE TABLE inventario_movimiento (
     id_sucursal     UNIQUEIDENTIFIER    NOT NULL,
     tipo            VARCHAR(20)         NOT NULL,   -- entrada / consumo_venta / merma / ajuste
     cantidad        DECIMAL(12,3)       NOT NULL,   -- Positivo=entrada, negativo=salida
-    id_pedido_item  UNIQUEIDENTIFIER    NULL,       -- Si es consumo por venta
+    costo_unitario  DECIMAL(10,4)   NULL,       -- Costo real pagado por unidad (solo tipo='entrada')
+    id_pedido_item  UNIQUEIDENTIFIER NULL,       -- Si es consumo por venta
     id_usuario      UNIQUEIDENTIFIER    NULL,       -- Quien registra el movimiento
     creado_en       DATETIMEOFFSET      NOT NULL    DEFAULT SYSDATETIMEOFFSET(),
     notas           TEXT                NULL,

@@ -1,0 +1,3496 @@
+{
+ "tablas": [
+  {
+   "schema": "analitica",
+   "nombre": "analisis_merma",
+   "filas": 0,
+   "cols": [
+    {
+     "n": "id",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_ingrediente",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_sucursal",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "periodo_inicio",
+     "t": "date",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "periodo_fin",
+     "t": "date",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "consumo_esperado",
+     "t": "decimal(12,3)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "consumo_real",
+     "t": "decimal(12,3)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "diferencia",
+     "t": "decimal(12,3)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "fuga_pesos",
+     "t": "decimal(12,2)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_ingrediente",
+     "a": "menu.ingrediente",
+     "acol": "id_ingrediente"
+    },
+    {
+     "col": "id_sucursal",
+     "a": "plataforma.sucursal",
+     "acol": "id_sucursal"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "schema": "analitica",
+   "nombre": "desempeno_mesero",
+   "filas": 0,
+   "cols": [
+    {
+     "n": "id",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_usuario",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_instancia",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "comandas_atendidas",
+     "t": "int",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "ticket_promedio",
+     "t": "decimal(10,2)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "margen_promedio_items",
+     "t": "decimal(5,2)",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "tiempo_prom_confirmacion",
+     "t": "int",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "alertas_generadas",
+     "t": "int",
+     "nul": false,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_usuario",
+     "a": "plataforma.usuario",
+     "acol": "id_usuario"
+    },
+    {
+     "col": "id_instancia",
+     "a": "plataforma.turno_instancia",
+     "acol": "id_instancia"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "schema": "analitica",
+   "nombre": "ltv_comensal",
+   "filas": 0,
+   "cols": [
+    {
+     "n": "id",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_comensal",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_owner",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "total_gastado",
+     "t": "decimal(12,2)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "num_visitas",
+     "t": "int",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "ticket_promedio",
+     "t": "decimal(10,2)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "margen_promedio",
+     "t": "decimal(5,2)",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "frecuencia_dias",
+     "t": "decimal(8,2)",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "ltv_estimado",
+     "t": "decimal(12,2)",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "segmento",
+     "t": "varchar(10)",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "calculado_en",
+     "t": "datetimeoffset",
+     "nul": false,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_comensal",
+     "a": "crm.comensal",
+     "acol": "id_comensal"
+    },
+    {
+     "col": "id_owner",
+     "a": "plataforma.owner",
+     "acol": "id_owner"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "schema": "analitica",
+   "nombre": "rentabilidad_item",
+   "filas": 0,
+   "cols": [
+    {
+     "n": "id",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_menu_item",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_sucursal",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "periodo_inicio",
+     "t": "date",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "periodo_fin",
+     "t": "date",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "unidades_vendidas",
+     "t": "int",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "ingreso_total",
+     "t": "decimal(12,2)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "costo_total_insumos",
+     "t": "decimal(12,2)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "margen_real",
+     "t": "decimal(10,2)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "margen_porcentaje",
+     "t": "decimal(5,2)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "cuadrante_kasavana",
+     "t": "varchar(10)",
+     "nul": true,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_menu_item",
+     "a": "menu.menu_item",
+     "acol": "id_menu_item"
+    },
+    {
+     "col": "id_sucursal",
+     "a": "plataforma.sucursal",
+     "acol": "id_sucursal"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "schema": "analitica",
+   "nombre": "reporte_diario",
+   "filas": 0,
+   "cols": [
+    {
+     "n": "id",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_sucursal",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "fecha",
+     "t": "date",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "total_ventas",
+     "t": "decimal(12,2)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "total_comandas",
+     "t": "int",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "ticket_promedio",
+     "t": "decimal(10,2)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "comensales_nuevos",
+     "t": "int",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "comensales_recurrentes",
+     "t": "int",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "hora_pico",
+     "t": "smallint",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "hora_mas_rentable",
+     "t": "smallint",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "nps_promedio",
+     "t": "decimal(4,2)",
+     "nul": true,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_sucursal",
+     "a": "plataforma.sucursal",
+     "acol": "id_sucursal"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "schema": "crm",
+   "nombre": "campana_envio",
+   "filas": 0,
+   "cols": [
+    {
+     "n": "id",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_campana",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_comensal",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "estado",
+     "t": "varchar(15)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "enviado_en",
+     "t": "datetimeoffset",
+     "nul": false,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_campana",
+     "a": "crm.campana_whatsapp",
+     "acol": "id_campana"
+    },
+    {
+     "col": "id_comensal",
+     "a": "crm.comensal",
+     "acol": "id_comensal"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "schema": "crm",
+   "nombre": "campana_whatsapp",
+   "filas": 0,
+   "cols": [
+    {
+     "n": "id_campana",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_sucursal",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "nombre",
+     "t": "varchar(120)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "mensaje",
+     "t": "text",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "tipo",
+     "t": "varchar(15)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "segmento",
+     "t": "nvarchar(max)",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "estado",
+     "t": "varchar(15)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "programada_para",
+     "t": "datetimeoffset",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "enviada_en",
+     "t": "datetimeoffset",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "creada_por",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_sucursal",
+     "a": "plataforma.sucursal",
+     "acol": "id_sucursal"
+    },
+    {
+     "col": "creada_por",
+     "a": "plataforma.usuario",
+     "acol": "id_usuario"
+    }
+   ],
+   "refs": [
+    {
+     "de": "crm.campana_envio",
+     "col": "id_campana"
+    }
+   ]
+  },
+  {
+   "schema": "crm",
+   "nombre": "comensal",
+   "filas": 0,
+   "cols": [
+    {
+     "n": "id_comensal",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "nombre",
+     "t": "varchar(120)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "whatsapp",
+     "t": "varchar(20)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "email",
+     "t": "varchar(180)",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "genero",
+     "t": "varchar(20)",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "fecha_nacimiento",
+     "t": "date",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "autoriza_whatsapp",
+     "t": "bit",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "perfil_completo",
+     "t": "bit",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "created_at",
+     "t": "datetimeoffset",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "ultima_visita",
+     "t": "datetimeoffset",
+     "nul": true,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [],
+   "refs": [
+    {
+     "de": "lealtad.lealtad_comensal",
+     "col": "id_comensal"
+    },
+    {
+     "de": "analitica.ltv_comensal",
+     "col": "id_comensal"
+    },
+    {
+     "de": "crm.comensal_visita",
+     "col": "id_comensal"
+    },
+    {
+     "de": "crm.comensal_recordatorio",
+     "col": "id_comensal"
+    },
+    {
+     "de": "operacion.comanda",
+     "col": "id_comensal"
+    },
+    {
+     "de": "crm.campana_envio",
+     "col": "id_comensal"
+    },
+    {
+     "de": "crm.encuesta_respuesta",
+     "col": "id_comensal"
+    }
+   ]
+  },
+  {
+   "schema": "crm",
+   "nombre": "comensal_recordatorio",
+   "filas": 0,
+   "cols": [
+    {
+     "n": "id",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_comensal",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_sucursal",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "enviado_en",
+     "t": "datetimeoffset",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "completado",
+     "t": "bit",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "completado_en",
+     "t": "datetimeoffset",
+     "nul": true,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_comensal",
+     "a": "crm.comensal",
+     "acol": "id_comensal"
+    },
+    {
+     "col": "id_sucursal",
+     "a": "plataforma.sucursal",
+     "acol": "id_sucursal"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "schema": "crm",
+   "nombre": "comensal_visita",
+   "filas": 0,
+   "cols": [
+    {
+     "n": "id_visita",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_comensal",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_sucursal",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_comanda",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "visitado_en",
+     "t": "datetimeoffset",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "total_gastado",
+     "t": "decimal(10,2)",
+     "nul": true,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_comensal",
+     "a": "crm.comensal",
+     "acol": "id_comensal"
+    },
+    {
+     "col": "id_sucursal",
+     "a": "plataforma.sucursal",
+     "acol": "id_sucursal"
+    },
+    {
+     "col": "id_comanda",
+     "a": "operacion.comanda",
+     "acol": "id_comanda"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "schema": "crm",
+   "nombre": "config_notificacion",
+   "filas": 0,
+   "cols": [
+    {
+     "n": "id",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_sucursal",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "tipo",
+     "t": "varchar(30)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "horas_post",
+     "t": "smallint",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "hora_envio",
+     "t": "time",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "activo",
+     "t": "bit",
+     "nul": false,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_sucursal",
+     "a": "plataforma.sucursal",
+     "acol": "id_sucursal"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "schema": "crm",
+   "nombre": "encuesta_respuesta",
+   "filas": 0,
+   "cols": [
+    {
+     "n": "id",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_comanda",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_comensal",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "nps",
+     "t": "smallint",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "comentario",
+     "t": "text",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "respondida_en",
+     "t": "datetimeoffset",
+     "nul": false,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_comanda",
+     "a": "operacion.comanda",
+     "acol": "id_comanda"
+    },
+    {
+     "col": "id_comensal",
+     "a": "crm.comensal",
+     "acol": "id_comensal"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "schema": "lealtad",
+   "nombre": "lealtad_comensal",
+   "filas": 0,
+   "cols": [
+    {
+     "n": "id",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_comensal",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_owner",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "puntos_acumulados",
+     "t": "int",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "puntos_canjeados",
+     "t": "int",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "puntos_disponibles",
+     "t": "int",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "nivel",
+     "t": "varchar(10)",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "actualizado_en",
+     "t": "datetimeoffset",
+     "nul": false,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_comensal",
+     "a": "crm.comensal",
+     "acol": "id_comensal"
+    },
+    {
+     "col": "id_owner",
+     "a": "plataforma.owner",
+     "acol": "id_owner"
+    }
+   ],
+   "refs": [
+    {
+     "de": "lealtad.lealtad_transaccion",
+     "col": "id_lealtad_comensal"
+    }
+   ]
+  },
+  {
+   "schema": "lealtad",
+   "nombre": "lealtad_config",
+   "filas": 0,
+   "cols": [
+    {
+     "n": "id",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_owner",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_sucursal",
+     "t": "uniqueidentifier",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "tipo",
+     "t": "varchar(25)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "puntos_por_peso",
+     "t": "decimal(8,4)",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "descuento_porcentaje",
+     "t": "decimal(5,2)",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "activo",
+     "t": "bit",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "vigente_desde",
+     "t": "date",
+     "nul": false,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_owner",
+     "a": "plataforma.owner",
+     "acol": "id_owner"
+    },
+    {
+     "col": "id_sucursal",
+     "a": "plataforma.sucursal",
+     "acol": "id_sucursal"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "schema": "lealtad",
+   "nombre": "lealtad_transaccion",
+   "filas": 0,
+   "cols": [
+    {
+     "n": "id",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_lealtad_comensal",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_comanda",
+     "t": "uniqueidentifier",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "tipo",
+     "t": "varchar(15)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "puntos",
+     "t": "int",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "descripcion",
+     "t": "text",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "creado_en",
+     "t": "datetimeoffset",
+     "nul": false,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_lealtad_comensal",
+     "a": "lealtad.lealtad_comensal",
+     "acol": "id"
+    },
+    {
+     "col": "id_comanda",
+     "a": "operacion.comanda",
+     "acol": "id_comanda"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "schema": "menu",
+   "nombre": "categoria_menu",
+   "filas": 4,
+   "cols": [
+    {
+     "n": "id_categoria",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_owner",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "nombre",
+     "t": "varchar(80)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "orden_display",
+     "t": "smallint",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "activa",
+     "t": "bit",
+     "nul": false,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_owner",
+     "a": "plataforma.owner",
+     "acol": "id_owner"
+    }
+   ],
+   "refs": [
+    {
+     "de": "menu.menu_item",
+     "col": "id_categoria"
+    }
+   ]
+  },
+  {
+   "schema": "menu",
+   "nombre": "ingrediente",
+   "filas": 0,
+   "cols": [
+    {
+     "n": "id_ingrediente",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_owner",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "nombre",
+     "t": "varchar(120)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "unidad",
+     "t": "varchar(5)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "costo_unitario",
+     "t": "decimal(10,4)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "activo",
+     "t": "bit",
+     "nul": false,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_owner",
+     "a": "plataforma.owner",
+     "acol": "id_owner"
+    }
+   ],
+   "refs": [
+    {
+     "de": "analitica.analisis_merma",
+     "col": "id_ingrediente"
+    },
+    {
+     "de": "menu.menu_item_ingrediente",
+     "col": "id_ingrediente"
+    },
+    {
+     "de": "menu.inventario_sucursal",
+     "col": "id_ingrediente"
+    },
+    {
+     "de": "menu.inventario_movimiento",
+     "col": "id_ingrediente"
+    }
+   ]
+  },
+  {
+   "schema": "menu",
+   "nombre": "inventario_movimiento",
+   "filas": 0,
+   "cols": [
+    {
+     "n": "id",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_ingrediente",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_sucursal",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "tipo",
+     "t": "varchar(20)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "cantidad",
+     "t": "decimal(12,3)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "costo_unitario",
+     "t": "decimal(10,4)",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_pedido_item",
+     "t": "uniqueidentifier",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_usuario",
+     "t": "uniqueidentifier",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "creado_en",
+     "t": "datetimeoffset",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "notas",
+     "t": "text",
+     "nul": true,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_ingrediente",
+     "a": "menu.ingrediente",
+     "acol": "id_ingrediente"
+    },
+    {
+     "col": "id_sucursal",
+     "a": "plataforma.sucursal",
+     "acol": "id_sucursal"
+    },
+    {
+     "col": "id_pedido_item",
+     "a": "operacion.pedido_item",
+     "acol": "id_item"
+    },
+    {
+     "col": "id_usuario",
+     "a": "plataforma.usuario",
+     "acol": "id_usuario"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "schema": "menu",
+   "nombre": "inventario_sucursal",
+   "filas": 0,
+   "cols": [
+    {
+     "n": "id",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_ingrediente",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_sucursal",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "cantidad_actual",
+     "t": "decimal(12,3)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "alerta_minimo",
+     "t": "decimal(12,3)",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "actualizado_en",
+     "t": "datetimeoffset",
+     "nul": false,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_ingrediente",
+     "a": "menu.ingrediente",
+     "acol": "id_ingrediente"
+    },
+    {
+     "col": "id_sucursal",
+     "a": "plataforma.sucursal",
+     "acol": "id_sucursal"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "schema": "menu",
+   "nombre": "menu_item",
+   "filas": 12,
+   "cols": [
+    {
+     "n": "id_menu_item",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_categoria",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_owner",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "nombre",
+     "t": "varchar(120)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "descripcion",
+     "t": "text",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "foto_url",
+     "t": "text",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "activo_global",
+     "t": "bit",
+     "nul": false,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_categoria",
+     "a": "menu.categoria_menu",
+     "acol": "id_categoria"
+    },
+    {
+     "col": "id_owner",
+     "a": "plataforma.owner",
+     "acol": "id_owner"
+    }
+   ],
+   "refs": [
+    {
+     "de": "operacion.pedido_item",
+     "col": "id_menu_item"
+    },
+    {
+     "de": "analitica.rentabilidad_item",
+     "col": "id_menu_item"
+    },
+    {
+     "de": "menu.menu_item_sucursal",
+     "col": "id_menu_item"
+    },
+    {
+     "de": "menu.menu_item_precio_hist",
+     "col": "id_menu_item"
+    },
+    {
+     "de": "menu.menu_item_ingrediente",
+     "col": "id_menu_item"
+    }
+   ]
+  },
+  {
+   "schema": "menu",
+   "nombre": "menu_item_ingrediente",
+   "filas": 0,
+   "cols": [
+    {
+     "n": "id",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_menu_item",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_ingrediente",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "cantidad",
+     "t": "decimal(10,3)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "es_modificable",
+     "t": "bit",
+     "nul": false,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_menu_item",
+     "a": "menu.menu_item",
+     "acol": "id_menu_item"
+    },
+    {
+     "col": "id_ingrediente",
+     "a": "menu.ingrediente",
+     "acol": "id_ingrediente"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "schema": "menu",
+   "nombre": "menu_item_precio_hist",
+   "filas": 0,
+   "cols": [
+    {
+     "n": "id",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_menu_item",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_sucursal",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "precio_sin_iva",
+     "t": "decimal(10,2)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "precio_con_iva",
+     "t": "decimal(10,2)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "vigente_desde",
+     "t": "date",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "vigente_hasta",
+     "t": "date",
+     "nul": true,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_menu_item",
+     "a": "menu.menu_item",
+     "acol": "id_menu_item"
+    },
+    {
+     "col": "id_sucursal",
+     "a": "plataforma.sucursal",
+     "acol": "id_sucursal"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "schema": "menu",
+   "nombre": "menu_item_sucursal",
+   "filas": 12,
+   "cols": [
+    {
+     "n": "id",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_menu_item",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_sucursal",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "disponible",
+     "t": "bit",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "precio_sin_iva",
+     "t": "decimal(10,2)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "precio_con_iva",
+     "t": "decimal(10,2)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_menu_item",
+     "a": "menu.menu_item",
+     "acol": "id_menu_item"
+    },
+    {
+     "col": "id_sucursal",
+     "a": "plataforma.sucursal",
+     "acol": "id_sucursal"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "schema": "operacion",
+   "nombre": "cierre_caja",
+   "filas": 0,
+   "cols": [
+    {
+     "n": "id_cierre",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_instancia",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_cajero",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "total_efectivo",
+     "t": "decimal(10,2)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "total_tarjeta",
+     "t": "decimal(10,2)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "total_transferencia",
+     "t": "decimal(10,2)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "total_general",
+     "t": "decimal(10,2)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "cerrado_en",
+     "t": "datetimeoffset",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "notas",
+     "t": "text",
+     "nul": true,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_instancia",
+     "a": "plataforma.turno_instancia",
+     "acol": "id_instancia"
+    },
+    {
+     "col": "id_cajero",
+     "a": "plataforma.usuario",
+     "acol": "id_usuario"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "schema": "operacion",
+   "nombre": "comanda",
+   "filas": 0,
+   "cols": [
+    {
+     "n": "id_comanda",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_mesa",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_sucursal",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_instancia_turno",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_comensal",
+     "t": "uniqueidentifier",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_mesero",
+     "t": "uniqueidentifier",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "estado",
+     "t": "varchar(20)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "modo",
+     "t": "char(1)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "abierta_en",
+     "t": "datetimeoffset",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "cerrada_en",
+     "t": "datetimeoffset",
+     "nul": true,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_mesa",
+     "a": "operacion.mesa",
+     "acol": "id_mesa"
+    },
+    {
+     "col": "id_sucursal",
+     "a": "plataforma.sucursal",
+     "acol": "id_sucursal"
+    },
+    {
+     "col": "id_instancia_turno",
+     "a": "plataforma.turno_instancia",
+     "acol": "id_instancia"
+    },
+    {
+     "col": "id_comensal",
+     "a": "crm.comensal",
+     "acol": "id_comensal"
+    },
+    {
+     "col": "id_mesero",
+     "a": "plataforma.usuario",
+     "acol": "id_usuario"
+    }
+   ],
+   "refs": [
+    {
+     "de": "operacion.cuenta",
+     "col": "id_comanda"
+    },
+    {
+     "de": "lealtad.lealtad_transaccion",
+     "col": "id_comanda"
+    },
+    {
+     "de": "crm.comensal_visita",
+     "col": "id_comanda"
+    },
+    {
+     "de": "operacion.pedido",
+     "col": "id_comanda"
+    },
+    {
+     "de": "crm.encuesta_respuesta",
+     "col": "id_comanda"
+    }
+   ]
+  },
+  {
+   "schema": "operacion",
+   "nombre": "cuenta",
+   "filas": 0,
+   "cols": [
+    {
+     "n": "id_cuenta",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_comanda",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "subtotal",
+     "t": "decimal(10,2)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "iva",
+     "t": "decimal(10,2)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "propina_sugerida",
+     "t": "decimal(10,2)",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "propina_real",
+     "t": "decimal(10,2)",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "total",
+     "t": "decimal(10,2)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "metodo_pago",
+     "t": "varchar(15)",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "estado",
+     "t": "varchar(10)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "cobrada_en",
+     "t": "datetimeoffset",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_cajero",
+     "t": "uniqueidentifier",
+     "nul": true,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_comanda",
+     "a": "operacion.comanda",
+     "acol": "id_comanda"
+    },
+    {
+     "col": "id_cajero",
+     "a": "plataforma.usuario",
+     "acol": "id_usuario"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "schema": "operacion",
+   "nombre": "mesa",
+   "filas": 8,
+   "cols": [
+    {
+     "n": "id_mesa",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_sucursal",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "numero",
+     "t": "smallint",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "capacidad",
+     "t": "smallint",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "qr_token",
+     "t": "varchar(64)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "activa",
+     "t": "bit",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "created_at",
+     "t": "datetimeoffset",
+     "nul": false,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_sucursal",
+     "a": "plataforma.sucursal",
+     "acol": "id_sucursal"
+    }
+   ],
+   "refs": [
+    {
+     "de": "operacion.comanda",
+     "col": "id_mesa"
+    }
+   ]
+  },
+  {
+   "schema": "operacion",
+   "nombre": "pedido",
+   "filas": 0,
+   "cols": [
+    {
+     "n": "id_pedido",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_comanda",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_mesero_confirma",
+     "t": "uniqueidentifier",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "estado",
+     "t": "varchar(20)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "creado_en",
+     "t": "datetimeoffset",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "confirmado_en",
+     "t": "datetimeoffset",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "listo_en",
+     "t": "datetimeoffset",
+     "nul": true,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_comanda",
+     "a": "operacion.comanda",
+     "acol": "id_comanda"
+    },
+    {
+     "col": "id_mesero_confirma",
+     "a": "plataforma.usuario",
+     "acol": "id_usuario"
+    }
+   ],
+   "refs": [
+    {
+     "de": "operacion.pedido_item",
+     "col": "id_pedido"
+    }
+   ]
+  },
+  {
+   "schema": "operacion",
+   "nombre": "pedido_item",
+   "filas": 0,
+   "cols": [
+    {
+     "n": "id_item",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_pedido",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_menu_item",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "cantidad",
+     "t": "smallint",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "precio_unitario",
+     "t": "decimal(10,2)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "precio_con_iva",
+     "t": "decimal(10,2)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "modificador_texto",
+     "t": "text",
+     "nul": true,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_pedido",
+     "a": "operacion.pedido",
+     "acol": "id_pedido"
+    },
+    {
+     "col": "id_menu_item",
+     "a": "menu.menu_item",
+     "acol": "id_menu_item"
+    }
+   ],
+   "refs": [
+    {
+     "de": "menu.inventario_movimiento",
+     "col": "id_pedido_item"
+    }
+   ]
+  },
+  {
+   "schema": "plataforma",
+   "nombre": "owner",
+   "filas": 1,
+   "cols": [
+    {
+     "n": "id_owner",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_plan",
+     "t": "smallint",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "nombre_empresa",
+     "t": "varchar(120)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "rfc",
+     "t": "varchar(13)",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "email_contacto",
+     "t": "varchar(180)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "telefono",
+     "t": "varchar(20)",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "suscripcion_activa",
+     "t": "bit",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "modalidad_pago",
+     "t": "varchar(10)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "fecha_renovacion",
+     "t": "date",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "fecha_alta",
+     "t": "datetimeoffset",
+     "nul": false,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_plan",
+     "a": "plataforma.planes",
+     "acol": "id_plan"
+    }
+   ],
+   "refs": [
+    {
+     "de": "lealtad.lealtad_config",
+     "col": "id_owner"
+    },
+    {
+     "de": "lealtad.lealtad_comensal",
+     "col": "id_owner"
+    },
+    {
+     "de": "menu.categoria_menu",
+     "col": "id_owner"
+    },
+    {
+     "de": "menu.menu_item",
+     "col": "id_owner"
+    },
+    {
+     "de": "menu.ingrediente",
+     "col": "id_owner"
+    },
+    {
+     "de": "analitica.ltv_comensal",
+     "col": "id_owner"
+    },
+    {
+     "de": "plataforma.sucursal",
+     "col": "id_owner"
+    },
+    {
+     "de": "plataforma.usuario",
+     "col": "id_owner"
+    }
+   ]
+  },
+  {
+   "schema": "plataforma",
+   "nombre": "planes",
+   "filas": 3,
+   "cols": [
+    {
+     "n": "id_plan",
+     "t": "smallint",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "nombre",
+     "t": "varchar(20)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "max_sucursales",
+     "t": "smallint",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "max_mesas",
+     "t": "smallint",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "max_usuarios",
+     "t": "smallint",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "precio_mensual",
+     "t": "decimal(10,2)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "precio_anual",
+     "t": "decimal(10,2)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "activo",
+     "t": "bit",
+     "nul": false,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [],
+   "refs": [
+    {
+     "de": "plataforma.owner",
+     "col": "id_plan"
+    }
+   ]
+  },
+  {
+   "schema": "plataforma",
+   "nombre": "sucursal",
+   "filas": 1,
+   "cols": [
+    {
+     "n": "id_sucursal",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_owner",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "nombre",
+     "t": "varchar(120)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "direccion",
+     "t": "text",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "ciudad",
+     "t": "varchar(80)",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "telefono",
+     "t": "varchar(20)",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "activa",
+     "t": "bit",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "zona_horaria",
+     "t": "varchar(50)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "created_at",
+     "t": "datetimeoffset",
+     "nul": false,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_owner",
+     "a": "plataforma.owner",
+     "acol": "id_owner"
+    }
+   ],
+   "refs": [
+    {
+     "de": "lealtad.lealtad_config",
+     "col": "id_sucursal"
+    },
+    {
+     "de": "analitica.reporte_diario",
+     "col": "id_sucursal"
+    },
+    {
+     "de": "analitica.rentabilidad_item",
+     "col": "id_sucursal"
+    },
+    {
+     "de": "menu.menu_item_sucursal",
+     "col": "id_sucursal"
+    },
+    {
+     "de": "menu.menu_item_precio_hist",
+     "col": "id_sucursal"
+    },
+    {
+     "de": "analitica.analisis_merma",
+     "col": "id_sucursal"
+    },
+    {
+     "de": "menu.inventario_sucursal",
+     "col": "id_sucursal"
+    },
+    {
+     "de": "menu.inventario_movimiento",
+     "col": "id_sucursal"
+    },
+    {
+     "de": "plataforma.usuario_sucursal",
+     "col": "id_sucursal"
+    },
+    {
+     "de": "plataforma.turno",
+     "col": "id_sucursal"
+    },
+    {
+     "de": "crm.comensal_visita",
+     "col": "id_sucursal"
+    },
+    {
+     "de": "plataforma.turno_instancia",
+     "col": "id_sucursal"
+    },
+    {
+     "de": "crm.comensal_recordatorio",
+     "col": "id_sucursal"
+    },
+    {
+     "de": "crm.config_notificacion",
+     "col": "id_sucursal"
+    },
+    {
+     "de": "operacion.mesa",
+     "col": "id_sucursal"
+    },
+    {
+     "de": "crm.campana_whatsapp",
+     "col": "id_sucursal"
+    },
+    {
+     "de": "operacion.comanda",
+     "col": "id_sucursal"
+    }
+   ]
+  },
+  {
+   "schema": "plataforma",
+   "nombre": "turno",
+   "filas": 2,
+   "cols": [
+    {
+     "n": "id_turno",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_sucursal",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "nombre",
+     "t": "varchar(40)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "hora_inicio",
+     "t": "time",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "hora_fin",
+     "t": "time",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "activo",
+     "t": "bit",
+     "nul": false,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_sucursal",
+     "a": "plataforma.sucursal",
+     "acol": "id_sucursal"
+    }
+   ],
+   "refs": [
+    {
+     "de": "plataforma.turno_instancia",
+     "col": "id_turno"
+    }
+   ]
+  },
+  {
+   "schema": "plataforma",
+   "nombre": "turno_instancia",
+   "filas": 0,
+   "cols": [
+    {
+     "n": "id_instancia",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_turno",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_sucursal",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "fecha",
+     "t": "date",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "abierto_por",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "cerrado_por",
+     "t": "uniqueidentifier",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "hora_apertura",
+     "t": "datetimeoffset",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "hora_cierre",
+     "t": "datetimeoffset",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "estado",
+     "t": "varchar(10)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_turno",
+     "a": "plataforma.turno",
+     "acol": "id_turno"
+    },
+    {
+     "col": "id_sucursal",
+     "a": "plataforma.sucursal",
+     "acol": "id_sucursal"
+    },
+    {
+     "col": "abierto_por",
+     "a": "plataforma.usuario",
+     "acol": "id_usuario"
+    },
+    {
+     "col": "cerrado_por",
+     "a": "plataforma.usuario",
+     "acol": "id_usuario"
+    }
+   ],
+   "refs": [
+    {
+     "de": "operacion.cierre_caja",
+     "col": "id_instancia"
+    },
+    {
+     "de": "analitica.desempeno_mesero",
+     "col": "id_instancia"
+    },
+    {
+     "de": "plataforma.turno_usuario",
+     "col": "id_instancia"
+    },
+    {
+     "de": "operacion.comanda",
+     "col": "id_instancia_turno"
+    }
+   ]
+  },
+  {
+   "schema": "plataforma",
+   "nombre": "turno_usuario",
+   "filas": 0,
+   "cols": [
+    {
+     "n": "id",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_instancia",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_usuario",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "hora_entrada",
+     "t": "datetimeoffset",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "hora_salida",
+     "t": "datetimeoffset",
+     "nul": true,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_instancia",
+     "a": "plataforma.turno_instancia",
+     "acol": "id_instancia"
+    },
+    {
+     "col": "id_usuario",
+     "a": "plataforma.usuario",
+     "acol": "id_usuario"
+    }
+   ],
+   "refs": []
+  },
+  {
+   "schema": "plataforma",
+   "nombre": "usuario",
+   "filas": 4,
+   "cols": [
+    {
+     "n": "id_usuario",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_owner",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "nombre",
+     "t": "varchar(120)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "email",
+     "t": "varchar(180)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "password_hash",
+     "t": "text",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "rol",
+     "t": "varchar(20)",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "activo",
+     "t": "bit",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "created_at",
+     "t": "datetimeoffset",
+     "nul": false,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_owner",
+     "a": "plataforma.owner",
+     "acol": "id_owner"
+    }
+   ],
+   "refs": [
+    {
+     "de": "operacion.cuenta",
+     "col": "id_cajero"
+    },
+    {
+     "de": "operacion.cierre_caja",
+     "col": "id_cajero"
+    },
+    {
+     "de": "analitica.desempeno_mesero",
+     "col": "id_usuario"
+    },
+    {
+     "de": "menu.inventario_movimiento",
+     "col": "id_usuario"
+    },
+    {
+     "de": "plataforma.usuario_sucursal",
+     "col": "id_usuario"
+    },
+    {
+     "de": "plataforma.turno_instancia",
+     "col": "abierto_por"
+    },
+    {
+     "de": "plataforma.turno_instancia",
+     "col": "cerrado_por"
+    },
+    {
+     "de": "plataforma.turno_usuario",
+     "col": "id_usuario"
+    },
+    {
+     "de": "crm.campana_whatsapp",
+     "col": "creada_por"
+    },
+    {
+     "de": "operacion.comanda",
+     "col": "id_mesero"
+    },
+    {
+     "de": "operacion.pedido",
+     "col": "id_mesero_confirma"
+    }
+   ]
+  },
+  {
+   "schema": "plataforma",
+   "nombre": "usuario_sucursal",
+   "filas": 4,
+   "cols": [
+    {
+     "n": "id",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": true,
+     "id": false
+    },
+    {
+     "n": "id_usuario",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "id_sucursal",
+     "t": "uniqueidentifier",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "fecha_inicio",
+     "t": "date",
+     "nul": false,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "fecha_fin",
+     "t": "date",
+     "nul": true,
+     "pk": false,
+     "id": false
+    },
+    {
+     "n": "es_principal",
+     "t": "bit",
+     "nul": false,
+     "pk": false,
+     "id": false
+    }
+   ],
+   "fks": [
+    {
+     "col": "id_usuario",
+     "a": "plataforma.usuario",
+     "acol": "id_usuario"
+    },
+    {
+     "col": "id_sucursal",
+     "a": "plataforma.sucursal",
+     "acol": "id_sucursal"
+    }
+   ],
+   "refs": []
+  }
+ ],
+ "fks": [
+  {
+   "de": "lealtad.lealtad_config",
+   "col": "id_owner",
+   "a": "plataforma.owner",
+   "acol": "id_owner",
+   "nombre": "FK_lealconf_owner"
+  },
+  {
+   "de": "lealtad.lealtad_config",
+   "col": "id_sucursal",
+   "a": "plataforma.sucursal",
+   "acol": "id_sucursal",
+   "nombre": "FK_lealconf_sucursal"
+  },
+  {
+   "de": "operacion.pedido_item",
+   "col": "id_pedido",
+   "a": "operacion.pedido",
+   "acol": "id_pedido",
+   "nombre": "FK_pedido_item_pedido"
+  },
+  {
+   "de": "operacion.pedido_item",
+   "col": "id_menu_item",
+   "a": "menu.menu_item",
+   "acol": "id_menu_item",
+   "nombre": "FK_pedido_item_menu_item"
+  },
+  {
+   "de": "operacion.cuenta",
+   "col": "id_comanda",
+   "a": "operacion.comanda",
+   "acol": "id_comanda",
+   "nombre": "FK_cuenta_comanda"
+  },
+  {
+   "de": "operacion.cuenta",
+   "col": "id_cajero",
+   "a": "plataforma.usuario",
+   "acol": "id_usuario",
+   "nombre": "FK_cuenta_cajero"
+  },
+  {
+   "de": "lealtad.lealtad_comensal",
+   "col": "id_comensal",
+   "a": "crm.comensal",
+   "acol": "id_comensal",
+   "nombre": "FK_lealcom_comensal"
+  },
+  {
+   "de": "lealtad.lealtad_comensal",
+   "col": "id_owner",
+   "a": "plataforma.owner",
+   "acol": "id_owner",
+   "nombre": "FK_lealcom_owner"
+  },
+  {
+   "de": "operacion.cierre_caja",
+   "col": "id_instancia",
+   "a": "plataforma.turno_instancia",
+   "acol": "id_instancia",
+   "nombre": "FK_cierre_caja_instancia"
+  },
+  {
+   "de": "operacion.cierre_caja",
+   "col": "id_cajero",
+   "a": "plataforma.usuario",
+   "acol": "id_usuario",
+   "nombre": "FK_cierre_caja_cajero"
+  },
+  {
+   "de": "lealtad.lealtad_transaccion",
+   "col": "id_lealtad_comensal",
+   "a": "lealtad.lealtad_comensal",
+   "acol": "id",
+   "nombre": "FK_lealtrans_leal_comensal"
+  },
+  {
+   "de": "lealtad.lealtad_transaccion",
+   "col": "id_comanda",
+   "a": "operacion.comanda",
+   "acol": "id_comanda",
+   "nombre": "FK_lealtrans_comanda"
+  },
+  {
+   "de": "menu.categoria_menu",
+   "col": "id_owner",
+   "a": "plataforma.owner",
+   "acol": "id_owner",
+   "nombre": "FK_catmenu_owner"
+  },
+  {
+   "de": "analitica.reporte_diario",
+   "col": "id_sucursal",
+   "a": "plataforma.sucursal",
+   "acol": "id_sucursal",
+   "nombre": "FK_repdia_sucursal"
+  },
+  {
+   "de": "menu.menu_item",
+   "col": "id_categoria",
+   "a": "menu.categoria_menu",
+   "acol": "id_categoria",
+   "nombre": "FK_menuitem_categoria"
+  },
+  {
+   "de": "menu.menu_item",
+   "col": "id_owner",
+   "a": "plataforma.owner",
+   "acol": "id_owner",
+   "nombre": "FK_menuitem_owner"
+  },
+  {
+   "de": "analitica.rentabilidad_item",
+   "col": "id_menu_item",
+   "a": "menu.menu_item",
+   "acol": "id_menu_item",
+   "nombre": "FK_rentitem_menu_item"
+  },
+  {
+   "de": "analitica.rentabilidad_item",
+   "col": "id_sucursal",
+   "a": "plataforma.sucursal",
+   "acol": "id_sucursal",
+   "nombre": "FK_rentitem_sucursal"
+  },
+  {
+   "de": "menu.menu_item_sucursal",
+   "col": "id_menu_item",
+   "a": "menu.menu_item",
+   "acol": "id_menu_item",
+   "nombre": "FK_misuc_menu_item"
+  },
+  {
+   "de": "menu.menu_item_sucursal",
+   "col": "id_sucursal",
+   "a": "plataforma.sucursal",
+   "acol": "id_sucursal",
+   "nombre": "FK_misuc_sucursal"
+  },
+  {
+   "de": "menu.menu_item_precio_hist",
+   "col": "id_menu_item",
+   "a": "menu.menu_item",
+   "acol": "id_menu_item",
+   "nombre": "FK_miphist_menu_item"
+  },
+  {
+   "de": "menu.menu_item_precio_hist",
+   "col": "id_sucursal",
+   "a": "plataforma.sucursal",
+   "acol": "id_sucursal",
+   "nombre": "FK_miphist_sucursal"
+  },
+  {
+   "de": "analitica.analisis_merma",
+   "col": "id_ingrediente",
+   "a": "menu.ingrediente",
+   "acol": "id_ingrediente",
+   "nombre": "FK_merma_ingrediente"
+  },
+  {
+   "de": "analitica.analisis_merma",
+   "col": "id_sucursal",
+   "a": "plataforma.sucursal",
+   "acol": "id_sucursal",
+   "nombre": "FK_merma_sucursal"
+  },
+  {
+   "de": "menu.ingrediente",
+   "col": "id_owner",
+   "a": "plataforma.owner",
+   "acol": "id_owner",
+   "nombre": "FK_ingrediente_owner"
+  },
+  {
+   "de": "menu.menu_item_ingrediente",
+   "col": "id_menu_item",
+   "a": "menu.menu_item",
+   "acol": "id_menu_item",
+   "nombre": "FK_miing_menu_item"
+  },
+  {
+   "de": "menu.menu_item_ingrediente",
+   "col": "id_ingrediente",
+   "a": "menu.ingrediente",
+   "acol": "id_ingrediente",
+   "nombre": "FK_miing_ingrediente"
+  },
+  {
+   "de": "analitica.ltv_comensal",
+   "col": "id_comensal",
+   "a": "crm.comensal",
+   "acol": "id_comensal",
+   "nombre": "FK_ltv_comensal"
+  },
+  {
+   "de": "analitica.ltv_comensal",
+   "col": "id_owner",
+   "a": "plataforma.owner",
+   "acol": "id_owner",
+   "nombre": "FK_ltv_owner"
+  },
+  {
+   "de": "plataforma.owner",
+   "col": "id_plan",
+   "a": "plataforma.planes",
+   "acol": "id_plan",
+   "nombre": "FK_owner_plan"
+  },
+  {
+   "de": "menu.inventario_sucursal",
+   "col": "id_ingrediente",
+   "a": "menu.ingrediente",
+   "acol": "id_ingrediente",
+   "nombre": "FK_invsuc_ingrediente"
+  },
+  {
+   "de": "menu.inventario_sucursal",
+   "col": "id_sucursal",
+   "a": "plataforma.sucursal",
+   "acol": "id_sucursal",
+   "nombre": "FK_invsuc_sucursal"
+  },
+  {
+   "de": "plataforma.sucursal",
+   "col": "id_owner",
+   "a": "plataforma.owner",
+   "acol": "id_owner",
+   "nombre": "FK_sucursal_owner"
+  },
+  {
+   "de": "analitica.desempeno_mesero",
+   "col": "id_usuario",
+   "a": "plataforma.usuario",
+   "acol": "id_usuario",
+   "nombre": "FK_desmes_usuario"
+  },
+  {
+   "de": "analitica.desempeno_mesero",
+   "col": "id_instancia",
+   "a": "plataforma.turno_instancia",
+   "acol": "id_instancia",
+   "nombre": "FK_desmes_instancia"
+  },
+  {
+   "de": "menu.inventario_movimiento",
+   "col": "id_ingrediente",
+   "a": "menu.ingrediente",
+   "acol": "id_ingrediente",
+   "nombre": "FK_invmov_ingrediente"
+  },
+  {
+   "de": "menu.inventario_movimiento",
+   "col": "id_sucursal",
+   "a": "plataforma.sucursal",
+   "acol": "id_sucursal",
+   "nombre": "FK_invmov_sucursal"
+  },
+  {
+   "de": "menu.inventario_movimiento",
+   "col": "id_pedido_item",
+   "a": "operacion.pedido_item",
+   "acol": "id_item",
+   "nombre": "FK_invmov_pedido_item"
+  },
+  {
+   "de": "menu.inventario_movimiento",
+   "col": "id_usuario",
+   "a": "plataforma.usuario",
+   "acol": "id_usuario",
+   "nombre": "FK_invmov_usuario"
+  },
+  {
+   "de": "plataforma.usuario",
+   "col": "id_owner",
+   "a": "plataforma.owner",
+   "acol": "id_owner",
+   "nombre": "FK_usuario_owner"
+  },
+  {
+   "de": "plataforma.usuario_sucursal",
+   "col": "id_usuario",
+   "a": "plataforma.usuario",
+   "acol": "id_usuario",
+   "nombre": "FK_usucsuc_usuario"
+  },
+  {
+   "de": "plataforma.usuario_sucursal",
+   "col": "id_sucursal",
+   "a": "plataforma.sucursal",
+   "acol": "id_sucursal",
+   "nombre": "FK_usucsuc_sucursal"
+  },
+  {
+   "de": "plataforma.turno",
+   "col": "id_sucursal",
+   "a": "plataforma.sucursal",
+   "acol": "id_sucursal",
+   "nombre": "FK_turno_sucursal"
+  },
+  {
+   "de": "crm.comensal_visita",
+   "col": "id_comensal",
+   "a": "crm.comensal",
+   "acol": "id_comensal",
+   "nombre": "FK_comvis_comensal"
+  },
+  {
+   "de": "crm.comensal_visita",
+   "col": "id_sucursal",
+   "a": "plataforma.sucursal",
+   "acol": "id_sucursal",
+   "nombre": "FK_comvis_sucursal"
+  },
+  {
+   "de": "crm.comensal_visita",
+   "col": "id_comanda",
+   "a": "operacion.comanda",
+   "acol": "id_comanda",
+   "nombre": "FK_comvis_comanda"
+  },
+  {
+   "de": "plataforma.turno_instancia",
+   "col": "id_turno",
+   "a": "plataforma.turno",
+   "acol": "id_turno",
+   "nombre": "FK_tins_turno"
+  },
+  {
+   "de": "plataforma.turno_instancia",
+   "col": "id_sucursal",
+   "a": "plataforma.sucursal",
+   "acol": "id_sucursal",
+   "nombre": "FK_tins_sucursal"
+  },
+  {
+   "de": "plataforma.turno_instancia",
+   "col": "abierto_por",
+   "a": "plataforma.usuario",
+   "acol": "id_usuario",
+   "nombre": "FK_tins_abierto_por"
+  },
+  {
+   "de": "plataforma.turno_instancia",
+   "col": "cerrado_por",
+   "a": "plataforma.usuario",
+   "acol": "id_usuario",
+   "nombre": "FK_tins_cerrado_por"
+  },
+  {
+   "de": "crm.comensal_recordatorio",
+   "col": "id_comensal",
+   "a": "crm.comensal",
+   "acol": "id_comensal",
+   "nombre": "FK_comrec_comensal"
+  },
+  {
+   "de": "crm.comensal_recordatorio",
+   "col": "id_sucursal",
+   "a": "plataforma.sucursal",
+   "acol": "id_sucursal",
+   "nombre": "FK_comrec_sucursal"
+  },
+  {
+   "de": "plataforma.turno_usuario",
+   "col": "id_instancia",
+   "a": "plataforma.turno_instancia",
+   "acol": "id_instancia",
+   "nombre": "FK_tusuario_instancia"
+  },
+  {
+   "de": "plataforma.turno_usuario",
+   "col": "id_usuario",
+   "a": "plataforma.usuario",
+   "acol": "id_usuario",
+   "nombre": "FK_tusuario_usuario"
+  },
+  {
+   "de": "crm.config_notificacion",
+   "col": "id_sucursal",
+   "a": "plataforma.sucursal",
+   "acol": "id_sucursal",
+   "nombre": "FK_confnot_sucursal"
+  },
+  {
+   "de": "operacion.mesa",
+   "col": "id_sucursal",
+   "a": "plataforma.sucursal",
+   "acol": "id_sucursal",
+   "nombre": "FK_mesa_sucursal"
+  },
+  {
+   "de": "crm.campana_whatsapp",
+   "col": "id_sucursal",
+   "a": "plataforma.sucursal",
+   "acol": "id_sucursal",
+   "nombre": "FK_campana_sucursal"
+  },
+  {
+   "de": "crm.campana_whatsapp",
+   "col": "creada_por",
+   "a": "plataforma.usuario",
+   "acol": "id_usuario",
+   "nombre": "FK_campana_creada_por"
+  },
+  {
+   "de": "operacion.comanda",
+   "col": "id_mesa",
+   "a": "operacion.mesa",
+   "acol": "id_mesa",
+   "nombre": "FK_comanda_mesa"
+  },
+  {
+   "de": "operacion.comanda",
+   "col": "id_sucursal",
+   "a": "plataforma.sucursal",
+   "acol": "id_sucursal",
+   "nombre": "FK_comanda_sucursal"
+  },
+  {
+   "de": "operacion.comanda",
+   "col": "id_instancia_turno",
+   "a": "plataforma.turno_instancia",
+   "acol": "id_instancia",
+   "nombre": "FK_comanda_turno"
+  },
+  {
+   "de": "operacion.comanda",
+   "col": "id_comensal",
+   "a": "crm.comensal",
+   "acol": "id_comensal",
+   "nombre": "FK_comanda_comensal"
+  },
+  {
+   "de": "operacion.comanda",
+   "col": "id_mesero",
+   "a": "plataforma.usuario",
+   "acol": "id_usuario",
+   "nombre": "FK_comanda_mesero"
+  },
+  {
+   "de": "crm.campana_envio",
+   "col": "id_campana",
+   "a": "crm.campana_whatsapp",
+   "acol": "id_campana",
+   "nombre": "FK_campenv_campana"
+  },
+  {
+   "de": "crm.campana_envio",
+   "col": "id_comensal",
+   "a": "crm.comensal",
+   "acol": "id_comensal",
+   "nombre": "FK_campenv_comensal"
+  },
+  {
+   "de": "operacion.pedido",
+   "col": "id_comanda",
+   "a": "operacion.comanda",
+   "acol": "id_comanda",
+   "nombre": "FK_pedido_comanda"
+  },
+  {
+   "de": "operacion.pedido",
+   "col": "id_mesero_confirma",
+   "a": "plataforma.usuario",
+   "acol": "id_usuario",
+   "nombre": "FK_pedido_mesero"
+  },
+  {
+   "de": "crm.encuesta_respuesta",
+   "col": "id_comanda",
+   "a": "operacion.comanda",
+   "acol": "id_comanda",
+   "nombre": "FK_encres_comanda"
+  },
+  {
+   "de": "crm.encuesta_respuesta",
+   "col": "id_comensal",
+   "a": "crm.comensal",
+   "acol": "id_comensal",
+   "nombre": "FK_encres_comensal"
+  }
+ ]
+}

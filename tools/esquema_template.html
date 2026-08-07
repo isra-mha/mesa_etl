@@ -1,0 +1,580 @@
+<title>Modelo de datos · Mesa</title>
+<style>
+  :root {
+    --ground:      #F7F5F0;
+    --surface:     #FFFFFF;
+    --surface-alt: #F0EDE6;
+    --line:        #E2DCD1;
+    --line-soft:   #EDE8DF;
+    --ink:         #1C1C1C;
+    --ink-soft:    #4A463E;
+    --muted:       #6E6759;
+    --accent:      #5C6B3A;
+    --accent-ink:  #3E4A24;
+    --accent-wash: #EAEEDD;
+    --on-accent:   #FFFFFF;
+
+    --m-plataforma: #4E6E8C;
+    --m-operacion:  #5C6B3A;
+    --m-menu:       #9A6F16;
+    --m-crm:        #A4553A;
+    --m-lealtad:    #7B5079;
+    --m-analitica:  #2F7568;
+
+    --radius: 7px;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:      #1A1917;
+      --surface:     #232220;
+      --surface-alt: #2B2926;
+      --line:        #3A3730;
+      --line-soft:   #302E2A;
+      --ink:         #EDE9E0;
+      --ink-soft:    #CFC9BC;
+      --muted:       #9A9285;
+      --accent:      #A8C061;
+      --accent-ink:  #C3D689;
+      --accent-wash: #2C3320;
+      --on-accent:   #1A1917;
+
+      --m-plataforma: #7FA8CB;
+      --m-operacion:  #A8C061;
+      --m-menu:       #D4A343;
+      --m-crm:        #DA8B6C;
+      --m-lealtad:    #BE8CBB;
+      --m-analitica:  #5FB4A2;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground:      #1A1917;
+    --surface:     #232220;
+    --surface-alt: #2B2926;
+    --line:        #3A3730;
+    --line-soft:   #302E2A;
+    --ink:         #EDE9E0;
+    --ink-soft:    #CFC9BC;
+    --muted:       #9A9285;
+    --accent:      #A8C061;
+    --accent-ink:  #C3D689;
+    --accent-wash: #2C3320;
+    --on-accent:   #1A1917;
+
+    --m-plataforma: #7FA8CB;
+    --m-operacion:  #A8C061;
+    --m-menu:       #D4A343;
+    --m-crm:        #DA8B6C;
+    --m-lealtad:    #BE8CBB;
+    --m-analitica:  #5FB4A2;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .shell {
+    display: grid;
+    grid-template-columns: 292px minmax(0, 1fr);
+    min-height: 100vh;
+  }
+
+  /* ---------- riel ---------- */
+  .rail {
+    border-right: 1px solid var(--line);
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .rail-head {
+    padding: 20px 20px 14px;
+    border-bottom: 1px solid var(--line-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .brand strong { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+  .brand span { font-size: 12px; color: var(--muted); }
+  .totals {
+    display: flex;
+    gap: 14px;
+    font-size: 11.5px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .totals b { color: var(--ink-soft); font-weight: 600; }
+
+  .search {
+    width: 100%;
+    padding: 7px 10px;
+    font: inherit;
+    font-size: 13.5px;
+    color: var(--ink);
+    background: var(--ground);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .search::placeholder { color: var(--muted); }
+  .search:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .groups { padding: 8px 10px 28px; display: flex; flex-direction: column; gap: 2px; }
+
+  .grp-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 12px 10px 5px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mc); flex: none; }
+  .grp-head .n { margin-left: auto; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+
+  .tbtn {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    width: 100%;
+    padding: 5px 10px;
+    border: 0;
+    border-radius: 5px;
+    background: none;
+    color: var(--ink-soft);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    text-align: left;
+    cursor: pointer;
+    border-left: 2px solid transparent;
+  }
+  .tbtn:hover { background: var(--surface-alt); color: var(--ink); }
+  .tbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .tbtn[aria-current="true"] {
+    background: var(--accent-wash);
+    color: var(--ink);
+    border-left-color: var(--mc);
+    font-weight: 600;
+  }
+  .tbtn .cnt {
+    margin-left: auto;
+    font-size: 10.5px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- panel ---------- */
+  .panel { padding: 30px 34px 70px; max-width: 1000px; }
+
+  .eyebrow {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
+  h1 { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 8px; text-wrap: balance; }
+  .lede { color: var(--ink-soft); margin: 0 0 26px; max-width: 62ch; }
+
+  figure { margin: 0 0 14px; }
+  .figwrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 16px 10px;
+  }
+  svg.map { display: block; width: 100%; min-width: 620px; height: auto; color: var(--ink-soft); }
+  figcaption { font-size: 12.5px; color: var(--muted); margin-top: 10px; max-width: 62ch; }
+
+  .node { cursor: pointer; }
+  .node rect { fill: var(--surface-alt); stroke: var(--nc); stroke-width: 1.5; }
+  .node:hover rect, .node:focus-visible rect { fill: var(--nc); }
+  .node:hover .nlabel, .node:focus-visible .nlabel { fill: var(--on-accent); }
+  .node:focus-visible { outline: none; }
+  .node:focus-visible rect { stroke-width: 3; }
+  .nlabel { font-family: var(--sans); font-size: 13px; font-weight: 600; fill: var(--ink); }
+  .nsub { font-family: var(--mono); font-size: 10.5px; fill: var(--muted); }
+  .node:hover .nsub, .node:focus-visible .nsub { fill: var(--on-accent); opacity: .85; }
+  .elabel { font-family: var(--mono); font-size: 10.5px; fill: var(--muted); }
+  .hub rect { fill: var(--accent-wash); stroke: var(--m-plataforma); stroke-width: 2; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(232px, 1fr)); gap: 12px; margin: 26px 0 0; }
+  .card {
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--mc);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 14px 15px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .card:hover { background: var(--surface-alt); }
+  .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .card h3 { margin: 0; font-size: 14.5px; font-weight: 600; }
+  .card .meta { font-family: var(--mono); font-size: 11px; color: var(--mc); font-variant-numeric: tabular-nums; }
+  .card p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+  /* ---------- ficha ---------- */
+  .back {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: none; border: 0; padding: 4px 0; margin: 0 0 14px;
+    color: var(--muted); font: inherit; font-size: 13px; cursor: pointer;
+  }
+  .back:hover { color: var(--ink); }
+  .back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+
+  .thead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .thead h2 { margin: 0; font-family: var(--mono); font-size: 21px; font-weight: 600; letter-spacing: -0.01em; }
+  .thead h2 .sch { color: var(--mc); }
+  .chip-sch {
+    font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--mc); border: 1px solid var(--mc); border-radius: 20px; padding: 1px 9px;
+  }
+  .tmeta { font-size: 12.5px; color: var(--muted); margin: 0 0 20px; font-variant-numeric: tabular-nums; }
+
+  .sec { font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 24px 0 9px; }
+
+  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th {
+    text-align: left; font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
+    color: var(--muted); padding: 9px 14px; border-bottom: 1px solid var(--line); white-space: nowrap;
+  }
+  td { padding: 7px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+  tr:last-child td { border-bottom: 0; }
+  tr.is-pk { background: var(--accent-wash); }
+  .cname { font-family: var(--mono); font-weight: 600; color: var(--ink); }
+  .ctype { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+  .tag {
+    display: inline-block; font-family: var(--mono); font-size: 10px; font-weight: 600;
+    letter-spacing: .04em; padding: 1px 6px; border-radius: 3px; margin-right: 4px; white-space: nowrap;
+  }
+  .tag-pk { background: var(--accent); color: var(--on-accent); }
+  .tag-fk { border: 1px solid var(--line); color: var(--muted); }
+  .tag-id { border: 1px dashed var(--line); color: var(--muted); }
+  .tag-null { color: var(--muted); }
+
+  .links { display: flex; flex-wrap: wrap; gap: 7px; }
+  .link {
+    display: inline-flex; align-items: baseline; gap: 7px;
+    border: 1px solid var(--line); border-radius: 20px; background: var(--surface);
+    padding: 4px 12px; font-family: var(--mono); font-size: 12px; color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .link:hover { border-color: var(--accent); background: var(--accent-wash); color: var(--ink); }
+  .link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .link .via { font-size: 10.5px; color: var(--muted); }
+  .empty { font-size: 13px; color: var(--muted); font-style: italic; margin: 0; }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 900px) {
+    .shell { grid-template-columns: 1fr; }
+    .rail { position: static; height: auto; max-height: 46vh; border-right: 0; border-bottom: 1px solid var(--line); }
+    .panel { padding: 22px 18px 60px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+
+<div class="shell">
+  <aside class="rail">
+    <div class="rail-head">
+      <div class="brand"><strong>Modelo de datos</strong><span>Mesa</span></div>
+      <div class="totals" id="totals"></div>
+      <input class="search" id="q" type="search" placeholder="Buscar tabla o columna…" aria-label="Buscar tabla o columna">
+    </div>
+    <nav class="groups" id="groups" aria-label="Tablas por módulo"></nav>
+  </aside>
+
+  <main class="panel">
+    <!-- vista mapa -->
+    <section id="overview">
+      <p class="eyebrow">Vista general</p>
+      <h1>Seis módulos, un núcleo</h1>
+      <p class="lede">
+        Las 37 tablas se reparten en seis schemas. La forma del modelo la define una sola cosa:
+        <strong>30 de las 40 relaciones entre módulos apuntan a <code>plataforma</code></strong>, porque casi todo
+        cuelga de una sucursal o de un usuario. Entre los otros cinco módulos las conexiones son pocas y directas.
+      </p>
+
+      <figure>
+        <div class="figwrap">
+          <svg class="map" viewBox="0 0 940 430" role="img"
+               aria-label="Diagrama: los cinco módulos operativos apuntan a plataforma con 30 llaves foráneas en total, y mantienen diez relaciones laterales entre ellos.">
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+              </marker>
+            </defs>
+
+            <!-- aristas hacia el núcleo -->
+            <g fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)" opacity=".62">
+              <path d="M 110 180 L 305 84"/>
+              <path d="M 290 180 L 385 84"/>
+              <path d="M 470 180 L 470 84"/>
+              <path d="M 650 180 L 555 84"/>
+              <path d="M 830 180 L 635 84"/>
+            </g>
+            <g class="elabel" text-anchor="middle">
+              <text x="188" y="126">6</text>
+              <text x="322" y="126">8</text>
+              <text x="482" y="130">8</text>
+              <text x="618" y="126">5</text>
+              <text x="752" y="126">3</text>
+            </g>
+
+            <!-- núcleo -->
+            <g class="node hub" tabindex="0" role="button" data-go="plataforma"
+               style="--nc: var(--m-plataforma)" aria-label="Módulo plataforma, 8 tablas">
+              <rect x="270" y="30" width="400" height="54" rx="6"/>
+              <text class="nlabel" x="470" y="52" text-anchor="middle">plataforma</text>
+              <text class="nsub" x="470" y="70" text-anchor="middle">8 tablas · owners, sucursales, usuarios, turnos</text>
+            </g>
+
+            <!-- módulos -->
+            <g class="node" tabindex="0" role="button" data-go="analitica" style="--nc: var(--m-analitica)" aria-label="Módulo analitica, 5 tablas">
+              <rect x="35" y="180" width="150" height="60" rx="6"/>
+              <text class="nlabel" x="110" y="205" text-anchor="middle">analitica</text>
+              <text class="nsub" x="110" y="223" text-anchor="middle">5 tablas</text>
+            </g>
+            <g class="node" tabindex="0" role="button" data-go="menu" style="--nc: var(--m-menu)" aria-label="Módulo menu, 8 tablas">
+              <rect x="215" y="180" width="150" height="60" rx="6"/>
+              <text class="nlabel" x="290" y="205" text-anchor="middle">menu</text>
+              <text class="nsub" x="290" y="223" text-anchor="middle">8 tablas</text>
+            </g>
+            <g class="node" tabindex="0" role="button" data-go="operacion" style="--nc: var(--m-operacion)" aria-label="Módulo operacion, 6 tablas">
+              <rect x="395" y="180" width="150" height="60" rx="6"/>
+              <text class="nlabel" x="470" y="205" text-anchor="middle">operacion</text>
+              <text class="nsub" x="470" y="223" text-anchor="middle">6 tablas</text>
+            </g>
+            <g class="node" tabindex="0" role="button" data-go="crm" style="--nc: var(--m-crm)" aria-label="Módulo crm, 7 tablas">
+              <rect x="575" y="180" width="150" height="60" rx="6"/>
+              <text class="nlabel" x="650" y="205" text-anchor="middle">crm</text>
+              <text class="nsub" x="650" y="223" text-anchor="middle">7 tablas</text>
+            </g>
+            <g class="node" tabindex="0" role="button" data-go="lealtad" style="--nc: var(--m-lealtad)" aria-label="Módulo lealtad, 3 tablas">
+              <rect x="755" y="180" width="150" height="60" rx="6"/>
+              <text class="nlabel" x="830" y="205" text-anchor="middle">lealtad</text>
+              <text class="nsub" x="830" y="223" text-anchor="middle">3 tablas</text>
+            </g>
+
+            <!-- aristas laterales -->
+            <g fill="none" stroke="currentColor" stroke-width="1.3" opacity=".42">
+              <path d="M 110 240 Q 200 316 290 240" marker-end="url(#ah)"/>
+              <path d="M 290 240 Q 380 316 470 240" marker-start="url(#ah)" marker-end="url(#ah)"/>
+              <path d="M 470 240 Q 560 316 650 240" marker-start="url(#ah)" marker-end="url(#ah)"/>
+              <path d="M 830 240 Q 740 316 650 240" marker-end="url(#ah)"/>
+              <path d="M 830 240 Q 650 382 470 240" marker-end="url(#ah)"/>
+              <path d="M 110 240 Q 380 430 650 240" marker-end="url(#ah)"/>
+            </g>
+            <g class="elabel" text-anchor="middle">
+              <text x="200" y="296">2</text>
+              <text x="380" y="296">2</text>
+              <text x="560" y="296">3</text>
+              <text x="740" y="296">1</text>
+              <text x="650" y="344">1</text>
+              <text x="380" y="386">1</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption>
+          Cada flecha va del módulo que <em>depende</em> al que es <em>referenciado</em>, y el número es cuántas
+          llaves foráneas la componen. Las flechas de doble punta marcan dependencia mutua: <code>menu</code> y
+          <code>operacion</code> se referencian entre sí, igual que <code>operacion</code> y <code>crm</code>.
+          Las 29 relaciones internas de cada módulo no se dibujan aquí.
+        </figcaption>
+      </figure>
+
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <!-- vista ficha -->
+    <section id="detail" class="hidden"></section>
+  </main>
+</div>
+
+<script>
+const DATA = __PAYLOAD__;
+
+const byKey = new Map();
+DATA.tablas.forEach(t => byKey.set(t.schema + "." + t.nombre, t));
+const modOrder = DATA.modulos.map(m => m.id);
+const modName  = Object.fromEntries(DATA.modulos.map(m => [m.id, m.nombre]));
+const mc = s => "var(--m-" + s + ")";
+
+const $groups = document.getElementById("groups");
+const $cards  = document.getElementById("cards");
+const $ov     = document.getElementById("overview");
+const $det    = document.getElementById("detail");
+const $q      = document.getElementById("q");
+
+document.getElementById("totals").innerHTML =
+  `<span><b>${DATA.totales.tablas}</b> tablas</span>` +
+  `<span><b>${DATA.totales.cols}</b> columnas</span>` +
+  `<span><b>${DATA.totales.fks}</b> relaciones</span>`;
+
+/* ---------- riel ---------- */
+function buildRail() {
+  $groups.innerHTML = "";
+  modOrder.forEach(sch => {
+    const tablas = DATA.tablas.filter(t => t.schema === sch);
+    const wrap = document.createElement("div");
+    wrap.dataset.grp = sch;
+    wrap.style.setProperty("--mc", mc(sch));
+    wrap.innerHTML = `<div class="grp-head" id="grp-${sch}"><span class="dot"></span>${sch}<span class="n">${tablas.length}</span></div>`;
+    tablas.forEach(t => {
+      const b = document.createElement("button");
+      b.className = "tbtn";
+      b.type = "button";
+      b.dataset.key = t.schema + "." + t.nombre;
+      b.innerHTML = `<span>${t.nombre}</span><span class="cnt">${t.cols.length}</span>`;
+      b.addEventListener("click", () => show(b.dataset.key));
+      wrap.appendChild(b);
+    });
+    $groups.appendChild(wrap);
+  });
+}
+
+/* ---------- tarjetas ---------- */
+DATA.modulos.forEach(m => {
+  const n = DATA.tablas.filter(t => t.schema === m.id).length;
+  const c = document.createElement("button");
+  c.className = "card";
+  c.type = "button";
+  c.style.setProperty("--mc", mc(m.id));
+  c.innerHTML = `<h3>${m.nombre}</h3><span class="meta">${m.id} · ${n} tablas</span><p>${m.desc}</p>`;
+  c.addEventListener("click", () => jump(m.id));
+  $cards.appendChild(c);
+});
+
+/* ---------- navegación ---------- */
+function jump(sch) {
+  const first = DATA.tablas.find(t => t.schema === sch);
+  if (first) show(first.schema + "." + first.nombre);
+}
+
+document.querySelectorAll(".node[data-go]").forEach(n => {
+  n.addEventListener("click", () => jump(n.dataset.go));
+  n.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); jump(n.dataset.go); }
+  });
+});
+
+function show(key) {
+  const t = byKey.get(key);
+  if (!t) return;
+
+  document.querySelectorAll(".tbtn").forEach(b => {
+    const on = b.dataset.key === key;
+    b.setAttribute("aria-current", on ? "true" : "false");
+    b.style.setProperty("--mc", mc(t.schema));
+    if (on) b.scrollIntoView({ block: "nearest" });
+  });
+
+  const filas = t.filas.toLocaleString("es-MX");
+  const pks = t.cols.filter(c => c.pk).map(c => c.n);
+  const fkCols = new Set(t.fks.map(f => f.col));
+
+  const rows = t.cols.map(c => {
+    const tags = [];
+    if (c.pk) tags.push('<span class="tag tag-pk">PK</span>');
+    if (fkCols.has(c.n)) tags.push('<span class="tag tag-fk">FK</span>');
+    if (c.id) tags.push('<span class="tag tag-id">IDENTITY</span>');
+    if (c.nul) tags.push('<span class="tag tag-null">null</span>');
+    return `<tr class="${c.pk ? "is-pk" : ""}">
+      <td class="cname">${c.n}</td>
+      <td class="ctype">${c.t}</td>
+      <td>${tags.join("")}</td></tr>`;
+  }).join("");
+
+  const out = t.fks.length
+    ? `<div class="links">${t.fks.map(f =>
+        `<button class="link" type="button" data-key="${f.a}">${f.a}<span class="via">por ${f.col}</span></button>`).join("")}</div>`
+    : `<p class="empty">Ninguna. Esta tabla no depende de otras.</p>`;
+
+  const inn = t.refs.length
+    ? `<div class="links">${t.refs.map(r =>
+        `<button class="link" type="button" data-key="${r.de}">${r.de}<span class="via">por ${r.col}</span></button>`).join("")}</div>`
+    : `<p class="empty">Ninguna. Nadie apunta a esta tabla.</p>`;
+
+  $det.style.setProperty("--mc", mc(t.schema));
+  $det.innerHTML = `
+    <button class="back" type="button" id="back">← Volver al mapa</button>
+    <div class="thead">
+      <h2><span class="sch">${t.schema}.</span>${t.nombre}</h2>
+      <span class="chip-sch">${modName[t.schema]}</span>
+    </div>
+    <p class="tmeta">${t.cols.length} columnas · ${filas} filas · PK: ${pks.length ? pks.join(", ") : "—"}</p>
+
+    <div class="sec">Columnas</div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Columna</th><th>Tipo</th><th>Atributos</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+
+    <div class="sec">Apunta a — ${t.fks.length}</div>${out}
+    <div class="sec">Referenciada por — ${t.refs.length}</div>${inn}
+  `;
+
+  $det.querySelectorAll(".link").forEach(b => b.addEventListener("click", () => show(b.dataset.key)));
+  document.getElementById("back").addEventListener("click", () => {
+    $det.classList.add("hidden");
+    $ov.classList.remove("hidden");
+    document.querySelectorAll(".tbtn").forEach(b => b.setAttribute("aria-current", "false"));
+    window.scrollTo({ top: 0 });
+  });
+
+  $ov.classList.add("hidden");
+  $det.classList.remove("hidden");
+  window.scrollTo({ top: 0 });
+}
+
+/* ---------- búsqueda ---------- */
+$q.addEventListener("input", () => {
+  const q = $q.value.trim().toLowerCase();
+  document.querySelectorAll("[data-grp]").forEach(g => {
+    let vis = 0;
+    g.querySelectorAll(".tbtn").forEach(b => {
+      const t = byKey.get(b.dataset.key);
+      const hit = !q
+        || t.nombre.toLowerCase().includes(q)
+        || t.schema.toLowerCase().includes(q)
+        || t.cols.some(c => c.n.toLowerCase().includes(q));
+      b.classList.toggle("hidden", !hit);
+      if (hit) vis++;
+    });
+    g.classList.toggle("hidden", vis === 0);
+  });
+});
+
+buildRail();
+</script>

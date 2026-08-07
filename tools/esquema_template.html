@@ -258,6 +258,18 @@
   }
   .tmeta { font-size: 12.5px; color: var(--muted); margin: 0 0 20px; font-variant-numeric: tabular-nums; }
 
+  .tdesc {
+    border-left: 2px solid var(--mc);
+    padding-left: 13px;
+    margin: 10px 0 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    max-width: 62ch;
+  }
+  .tdesc p { margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; }
+  .tdesc p + p { color: var(--muted); font-size: 12.5px; }
+
   .sec { font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 24px 0 9px; }
 
   .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
@@ -280,6 +292,24 @@
   .tag-fk { border: 1px solid var(--line); color: var(--muted); }
   .tag-id { border: 1px dashed var(--line); color: var(--muted); }
   .tag-null { color: var(--muted); }
+
+  .sample th { font-family: var(--mono); font-size: 10.5px; text-transform: none; letter-spacing: 0; color: var(--ink-soft); }
+  .sample td { font-family: var(--mono); font-size: 12px; white-space: nowrap; color: var(--ink); }
+  .sample td.nulo { color: var(--muted); font-style: italic; }
+  .sample td.oculto { color: var(--muted); }
+  .sample tbody tr { background: var(--accent-wash); }
+  .sample.es-ejemplo tbody tr { background: none; }
+  .sample.es-ejemplo tbody td { color: var(--muted); border-top: 1px dashed var(--line); }
+
+  .sec-row { display: flex; align-items: center; gap: 9px; margin: 24px 0 9px; }
+  .sec-row .sec { margin: 0; }
+  .badge {
+    font-size: 10px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+    padding: 1px 8px; border-radius: 20px;
+  }
+  .badge-real { background: var(--accent); color: var(--on-accent); }
+  .badge-ejemplo { border: 1px dashed var(--line); color: var(--muted); }
+  .sample-nota { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; max-width: 62ch; }
 
   .links { display: flex; flex-wrap: wrap; gap: 7px; }
   .link {
@@ -429,6 +459,7 @@ const byKey = new Map();
 DATA.tablas.forEach(t => byKey.set(t.schema + "." + t.nombre, t));
 const modOrder = DATA.modulos.map(m => m.id);
 const modName  = Object.fromEntries(DATA.modulos.map(m => [m.id, m.nombre]));
+const modDesc  = Object.fromEntries(DATA.modulos.map(m => [m.id, m.desc]));
 const mc = s => "var(--m-" + s + ")";
 
 const $groups = document.getElementById("groups");
@@ -450,12 +481,14 @@ function buildRail() {
     const wrap = document.createElement("div");
     wrap.dataset.grp = sch;
     wrap.style.setProperty("--mc", mc(sch));
-    wrap.innerHTML = `<div class="grp-head" id="grp-${sch}"><span class="dot"></span>${sch}<span class="n">${tablas.length}</span></div>`;
+    const mod = DATA.modulos.find(m => m.id === sch);
+    wrap.innerHTML = `<div class="grp-head" id="grp-${sch}" title="${mod ? mod.desc : ""}"><span class="dot"></span>${sch}<span class="n">${tablas.length}</span></div>`;
     tablas.forEach(t => {
       const b = document.createElement("button");
       b.className = "tbtn";
       b.type = "button";
       b.dataset.key = t.schema + "." + t.nombre;
+      b.title = (t.desc || []).join(" ");
       b.innerHTML = `<span>${t.nombre}</span><span class="cnt">${t.cols.length}</span>`;
       b.addEventListener("click", () => show(b.dataset.key));
       wrap.appendChild(b);
@@ -526,13 +559,30 @@ function show(key) {
         `<button class="link" type="button" data-key="${r.de}">${r.de}<span class="via">por ${r.col}</span></button>`).join("")}</div>`
     : `<p class="empty">Ninguna. Nadie apunta a esta tabla.</p>`;
 
+  const desc = (t.desc && t.desc.length)
+    ? `<div class="tdesc">${t.desc.map(l => `<p>${l}</p>`).join("")}</div>`
+    : "";
+
+  const esReal = t.muestra_tipo === "real";
+  const muestra = `
+    <div class="tablewrap"><table class="sample ${esReal ? "" : "es-ejemplo"}">
+      <thead><tr>${t.cols.map(c => `<th>${c.n}</th>`).join("")}</tr></thead>
+      <tbody><tr>${(t.muestra || []).map(v =>
+        v === null ? '<td class="nulo">NULL</td>'
+        : `<td>${v}</td>`).join("")}</tr></tbody>
+    </table></div>
+    <p class="sample-nota">${esReal
+      ? "Fila tomada de la base en el momento de generar esta página."
+      : "La tabla está vacía. Los valores son inventados y solo ilustran el tipo de dato; donde la columna tiene un CHECK, se usa un valor que la base sí acepta."}</p>`;
+
   $det.style.setProperty("--mc", mc(t.schema));
   $det.innerHTML = `
     <button class="back" type="button" id="back">← Volver al mapa</button>
     <div class="thead">
       <h2><span class="sch">${t.schema}.</span>${t.nombre}</h2>
-      <span class="chip-sch">${modName[t.schema]}</span>
+      <span class="chip-sch" title="${modDesc[t.schema] || ""}">${modName[t.schema]}</span>
     </div>
+    ${desc}
     <p class="tmeta">${t.cols.length} columnas · ${filas} filas · PK: ${pks.length ? pks.join(", ") : "—"}</p>
 
     <div class="sec">Columnas</div>
@@ -540,6 +590,11 @@ function show(key) {
       <thead><tr><th>Columna</th><th>Tipo</th><th>Atributos</th></tr></thead>
       <tbody>${rows}</tbody>
     </table></div>
+
+    <div class="sec-row">
+      <span class="sec">Fila de muestra</span>
+      <span class="badge ${esReal ? "badge-real" : "badge-ejemplo"}">${esReal ? "dato real" : "inventada"}</span>
+    </div>${muestra}
 
     <div class="sec">Apunta a — ${t.fks.length}</div>${out}
     <div class="sec">Referenciada por — ${t.refs.length}</div>${inn}

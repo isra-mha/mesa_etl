@@ -81,7 +81,23 @@
      "acol": "id_sucursal"
     }
    ],
-   "refs": []
+   "refs": [],
+   "muestra": [
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-000000000020",
+    "2026-08-07",
+    "2026-08-07",
+    "185.000",
+    "185.000",
+    "185.000",
+    "185.00"
+   ],
+   "muestra_tipo": "ejemplo",
+   "desc": [
+    "Fuga de inventario: consumo esperado vs real en pesos.",
+    "Historia 2: el dinero que se evapora."
+   ]
   },
   {
    "schema": "analitica",
@@ -157,7 +173,23 @@
      "acol": "id_instancia"
     }
    ],
-   "refs": []
+   "refs": [],
+   "muestra": [
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-000000000030",
+    "00000000-0000-0000-0000-0000000000aa",
+    "1",
+    "185.00",
+    "185.00",
+    "1",
+    "1"
+   ],
+   "muestra_tipo": "ejemplo",
+   "desc": [
+    "Métricas de mesero por turno.",
+    "Ticket promedio vs rentabilidad de lo que confirma.",
+    "Historia 5: el mesero que más vende vs el que más gana."
+   ]
   },
   {
    "schema": "analitica",
@@ -254,7 +286,26 @@
      "acol": "id_owner"
     }
    ],
-   "refs": []
+   "refs": [],
+   "muestra": [
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-000000000010",
+    "185.00",
+    "1",
+    "185.00",
+    "185.00",
+    "185.00",
+    "185.00",
+    "alto",
+    "2026-08-07 14:30:00-06:00"
+   ],
+   "muestra_tipo": "ejemplo",
+   "desc": [
+    "Valor de vida del cliente por owner.",
+    "Proyección a 12 meses basada en comportamiento real.",
+    "Historia 4: el comensal que vale más de lo que parece."
+   ]
   },
   {
    "schema": "analitica",
@@ -351,7 +402,26 @@
      "acol": "id_sucursal"
     }
    ],
-   "refs": []
+   "refs": [],
+   "muestra": [
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-000000000101",
+    "00000000-0000-0000-0000-000000000020",
+    "2026-08-07",
+    "2026-08-07",
+    "2",
+    "185.00",
+    "185.00",
+    "185.00",
+    "12.50",
+    "estrella"
+   ],
+   "muestra_tipo": "ejemplo",
+   "desc": [
+    "Margen real por platillo por periodo.",
+    "Base de la matriz Kasavana-Smith.",
+    "Historia 1: el platillo estrella que no es tan estrella."
+   ]
   },
   {
    "schema": "analitica",
@@ -443,7 +513,26 @@
      "acol": "id_sucursal"
     }
    ],
-   "refs": []
+   "refs": [],
+   "muestra": [
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-000000000020",
+    "2026-08-07",
+    "185.00",
+    "185.00",
+    "185.00",
+    "1",
+    "1",
+    "14",
+    "14",
+    "185.00"
+   ],
+   "muestra_tipo": "ejemplo",
+   "desc": [
+    "Snapshot diario precalculado para dashboards rápidos.",
+    "Evita consultas pesadas en tiempo real.",
+    "Historia 3: hora pico vs hora más rentable."
+   ]
   },
   {
    "schema": "crm",
@@ -498,7 +587,18 @@
      "acol": "id_comensal"
     }
    ],
-   "refs": []
+   "refs": [],
+   "muestra": [
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-0000000000aa",
+    "entregado",
+    "2026-08-07 14:30:00-06:00"
+   ],
+   "muestra_tipo": "ejemplo",
+   "desc": [
+    "Registro individual de cada envío dentro de una campaña."
+   ]
   },
   {
    "schema": "crm",
@@ -593,6 +693,22 @@
      "de": "crm.campana_envio",
      "col": "id_campana"
     }
+   ],
+   "muestra": [
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-000000000020",
+    "Ejemplo",
+    "texto de ejemplo",
+    "auto_sugerida",
+    "texto de ejemplo",
+    "borrador",
+    "2026-08-07 14:30:00-06:00",
+    "2026-08-07 14:30:00-06:00",
+    "00000000-0000-0000-0000-000000000030"
+   ],
+   "muestra_tipo": "ejemplo",
+   "desc": [
+    "Campañas de marketing manual o sugeridas por el sistema."
    ]
   },
   {
@@ -701,6 +817,23 @@
      "de": "crm.encuesta_respuesta",
      "col": "id_comensal"
     }
+   ],
+   "muestra": [
+    "00000000-0000-0000-0000-0000000000aa",
+    "Ejemplo",
+    "2221234567",
+    "sofia@mesa.mx",
+    "f",
+    "2026-08-07",
+    "2221234567",
+    "1",
+    "2026-08-07 14:30:00-06:00",
+    "2026-08-07 14:30:00-06:00"
+   ],
+   "muestra_tipo": "ejemplo",
+   "desc": [
+    "Perfil global del cliente.",
+    "Su identidad y preferencias viajan entre sucursales."
    ]
   },
   {
@@ -763,7 +896,21 @@
      "acol": "id_sucursal"
     }
    ],
-   "refs": []
+   "refs": [],
+   "muestra": [
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-000000000020",
+    "2026-08-07 14:30:00-06:00",
+    "1",
+    "2026-08-07 14:30:00-06:00"
+   ],
+   "muestra_tipo": "ejemplo",
+   "desc": [
+    "Control de envío de recordatorio para completar perfil.",
+    "Nota: candidata a revisar — lógica puede delegarse al API",
+    "con flag perfil_completo en comensal."
+   ]
   },
   {
    "schema": "crm",
@@ -830,7 +977,19 @@
      "acol": "id_comanda"
     }
    ],
-   "refs": []
+   "refs": [],
+   "muestra": [
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-000000000020",
+    "00000000-0000-0000-0000-0000000000aa",
+    "2026-08-07 14:30:00-06:00",
+    "185.00"
+   ],
+   "muestra_tipo": "ejemplo",
+   "desc": [
+    "Cada visita registrada de un comensal a una sucursal."
+   ]
   },
   {
    "schema": "crm",
@@ -887,7 +1046,20 @@
      "acol": "id_sucursal"
     }
    ],
-   "refs": []
+   "refs": [],
+   "muestra": [
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-000000000020",
+    "dia_siguiente_hora",
+    "14",
+    "14",
+    "1"
+   ],
+   "muestra_tipo": "ejemplo",
+   "desc": [
+    "Configuración de timing de recordatorios por sucursal.",
+    "Una sola configuración por sucursal (UNIQUE en id_sucursal)."
+   ]
   },
   {
    "schema": "crm",
@@ -949,7 +1121,20 @@
      "acol": "id_comensal"
     }
    ],
-   "refs": []
+   "refs": [],
+   "muestra": [
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-0000000000aa",
+    "1",
+    "sin cebolla, salsa aparte",
+    "2026-08-07 14:30:00-06:00"
+   ],
+   "muestra_tipo": "ejemplo",
+   "desc": [
+    "Respuestas a encuesta post-visita NPS.",
+    "Habilitada opcionalmente por el owner."
+   ]
   },
   {
    "schema": "lealtad",
@@ -1030,6 +1215,22 @@
      "de": "lealtad.lealtad_transaccion",
      "col": "id_lealtad_comensal"
     }
+   ],
+   "muestra": [
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-000000000010",
+    "120",
+    "120",
+    "120",
+    "bronce",
+    "2026-08-07 14:30:00-06:00"
+   ],
+   "muestra_tipo": "ejemplo",
+   "desc": [
+    "Saldo de puntos de un comensal por programa (owner).",
+    "Los puntos son consolidados por marca, no por sucursal.",
+    "UNIQUE (id_comensal, id_owner) — un saldo por marca."
    ]
   },
   {
@@ -1106,7 +1307,22 @@
      "acol": "id_sucursal"
     }
    ],
-   "refs": []
+   "refs": [],
+   "muestra": [
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-000000000010",
+    "00000000-0000-0000-0000-000000000020",
+    "descuento_porcentaje",
+    "120",
+    "12.50",
+    "1",
+    "2026-08-07"
+   ],
+   "muestra_tipo": "ejemplo",
+   "desc": [
+    "Configuración del programa de lealtad por owner.",
+    "Si id_sucursal es NULL aplica a toda la marca."
+   ]
   },
   {
    "schema": "lealtad",
@@ -1175,7 +1391,21 @@
      "acol": "id_comanda"
     }
    ],
-   "refs": []
+   "refs": [],
+   "muestra": [
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-0000000000aa",
+    "acumulacion",
+    "120",
+    "Descripción breve del registro",
+    "2026-08-07 14:30:00-06:00"
+   ],
+   "muestra_tipo": "ejemplo",
+   "desc": [
+    "Cada movimiento de puntos — acumulación, canje,",
+    "ajuste o vencimiento."
+   ]
   },
   {
    "schema": "menu",
@@ -1230,6 +1460,18 @@
      "de": "menu.menu_item",
      "col": "id_categoria"
     }
+   ],
+   "muestra": [
+    "00000000-0000-0000-0000-000000000050",
+    "00000000-0000-0000-0000-000000000010",
+    "Entradas",
+    "1",
+    "1"
+   ],
+   "muestra_tipo": "real",
+   "desc": [
+    "Grupos del menú — Tacos, Bebidas, Postres, etc.",
+    "Catálogo por marca (owner), no por sucursal."
    ]
   },
   {
@@ -1304,6 +1546,20 @@
      "de": "menu.inventario_movimiento",
      "col": "id_ingrediente"
     }
+   ],
+   "muestra": [
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-000000000010",
+    "Ejemplo",
+    "g",
+    "185.00",
+    "1"
+   ],
+   "muestra_tipo": "ejemplo",
+   "desc": [
+    "Catálogo maestro de insumos.",
+    "Base para inventario y cálculo de costo de receta.",
+    "Nivel: Brasa"
    ]
   },
   {
@@ -1404,7 +1660,24 @@
      "acol": "id_usuario"
     }
    ],
-   "refs": []
+   "refs": [],
+   "muestra": [
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-000000000020",
+    "ajuste",
+    "2",
+    "185.00",
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-000000000030",
+    "2026-08-07 14:30:00-06:00",
+    "Ajuste por merma de cocina"
+   ],
+   "muestra_tipo": "ejemplo",
+   "desc": [
+    "Cada entrada o salida de inventario — trazabilidad completa.",
+    "Nivel: Brasa"
+   ]
   },
   {
    "schema": "menu",
@@ -1466,7 +1739,20 @@
      "acol": "id_sucursal"
     }
    ],
-   "refs": []
+   "refs": [],
+   "muestra": [
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-000000000020",
+    "2",
+    "185.000",
+    "2026-08-07 14:30:00-06:00"
+   ],
+   "muestra_tipo": "ejemplo",
+   "desc": [
+    "Stock actual de cada ingrediente por sucursal.",
+    "Nivel: Brasa"
+   ]
   },
   {
    "schema": "menu",
@@ -1556,6 +1842,20 @@
      "de": "menu.menu_item_ingrediente",
      "col": "id_menu_item"
     }
+   ],
+   "muestra": [
+    "00000000-0000-0000-0000-000000000101",
+    "00000000-0000-0000-0000-000000000050",
+    "00000000-0000-0000-0000-000000000010",
+    "Guacamole con totopos",
+    null,
+    null,
+    "1"
+   ],
+   "muestra_tipo": "real",
+   "desc": [
+    "Catálogo base de platillos — compartido por toda la marca.",
+    "Las variaciones por sucursal van en menu_item_sucursal."
    ]
   },
   {
@@ -1611,7 +1911,19 @@
      "acol": "id_ingrediente"
     }
    ],
-   "refs": []
+   "refs": [],
+   "muestra": [
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-000000000101",
+    "00000000-0000-0000-0000-0000000000aa",
+    "2",
+    "1"
+   ],
+   "muestra_tipo": "ejemplo",
+   "desc": [
+    "Receta: ingredientes y cantidades que usa cada platillo.",
+    "Nivel: Brasa"
+   ]
   },
   {
    "schema": "menu",
@@ -1680,7 +1992,22 @@
      "acol": "id_sucursal"
     }
    ],
-   "refs": []
+   "refs": [],
+   "muestra": [
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-000000000101",
+    "00000000-0000-0000-0000-000000000020",
+    "185.00",
+    "185.00",
+    "2026-08-07",
+    "2026-08-07"
+   ],
+   "muestra_tipo": "ejemplo",
+   "desc": [
+    "Historial de precios por sucursal.",
+    "Permite que reportes reflejen el precio real al momento",
+    "de la venta, aunque el precio actual haya cambiado."
+   ]
   },
   {
    "schema": "menu",
@@ -1742,7 +2069,19 @@
      "acol": "id_sucursal"
     }
    ],
-   "refs": []
+   "refs": [],
+   "muestra": [
+    "A4AF3144-903E-4C19-9601-1438B767BFC3",
+    "00000000-0000-0000-0000-000000000105",
+    "00000000-0000-0000-0000-000000000020",
+    "1",
+    "137.93",
+    "159.00"
+   ],
+   "muestra_tipo": "real",
+   "desc": [
+    "Variaciones por sucursal — disponibilidad y precio local."
+   ]
   },
   {
    "schema": "operacion",
@@ -1825,7 +2164,23 @@
      "acol": "id_usuario"
     }
    ],
-   "refs": []
+   "refs": [],
+   "muestra": [
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-000000000030",
+    "185.00",
+    "185.00",
+    "185.00",
+    "185.00",
+    "2026-08-07 14:30:00-06:00",
+    "Ajuste por merma de cocina"
+   ],
+   "muestra_tipo": "ejemplo",
+   "desc": [
+    "Cierre por turno — totales por método de pago.",
+    "Relación 1:1 con turno_instancia."
+   ]
   },
   {
    "schema": "operacion",
@@ -1951,6 +2306,23 @@
      "de": "crm.encuesta_respuesta",
      "col": "id_comanda"
     }
+   ],
+   "muestra": [
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-000000000060",
+    "00000000-0000-0000-0000-000000000020",
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-000000000030",
+    "abierta",
+    "A",
+    "2026-08-07 14:30:00-06:00",
+    "2026-08-07 14:30:00-06:00"
+   ],
+   "muestra_tipo": "ejemplo",
+   "desc": [
+    "Una sesión de consumo en una mesa.",
+    "Estado calculado desde pedidos activos."
    ]
   },
   {
@@ -2048,7 +2420,25 @@
      "acol": "id_usuario"
     }
    ],
-   "refs": []
+   "refs": [],
+   "muestra": [
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-0000000000aa",
+    "185.00",
+    "185.00",
+    "185.00",
+    "185.00",
+    "185.00",
+    "efectivo",
+    "cobrada",
+    "2026-08-07 14:30:00-06:00",
+    "00000000-0000-0000-0000-000000000030"
+   ],
+   "muestra_tipo": "ejemplo",
+   "desc": [
+    "Resumen financiero de una comanda al cierre.",
+    "Relación 1:1 con comanda."
+   ]
   },
   {
    "schema": "operacion",
@@ -2117,6 +2507,20 @@
      "de": "operacion.comanda",
      "col": "id_mesa"
     }
+   ],
+   "muestra": [
+    "00000000-0000-0000-0000-000000000060",
+    "00000000-0000-0000-0000-000000000020",
+    "1",
+    "2",
+    "‹oculto›",
+    "1",
+    "2026-08-07 20:59:53+00:00"
+   ],
+   "muestra_tipo": "real",
+   "desc": [
+    "Mesas físicas de cada sucursal.",
+    "Cada una tiene un QR único e inmutable."
    ]
   },
   {
@@ -2191,6 +2595,20 @@
      "de": "operacion.pedido_item",
      "col": "id_pedido"
     }
+   ],
+   "muestra": [
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-000000000030",
+    "confirmado",
+    "2026-08-07 14:30:00-06:00",
+    "2026-08-07 14:30:00-06:00",
+    "2026-08-07 14:30:00-06:00"
+   ],
+   "muestra_tipo": "ejemplo",
+   "desc": [
+    "Cada envío de ítems dentro de una comanda.",
+    "Una comanda puede tener varios pedidos (adicionales)."
    ]
   },
   {
@@ -2265,6 +2683,20 @@
      "de": "menu.inventario_movimiento",
      "col": "id_pedido_item"
     }
+   ],
+   "muestra": [
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-000000000101",
+    "2",
+    "185.00",
+    "185.00",
+    "sin cebolla, salsa aparte"
+   ],
+   "muestra_tipo": "ejemplo",
+   "desc": [
+    "Cada línea de un pedido.",
+    "Precio copiado al momento del pedido — integridad histórica."
    ]
   },
   {
@@ -2383,6 +2815,22 @@
      "de": "plataforma.usuario",
      "col": "id_owner"
     }
+   ],
+   "muestra": [
+    "00000000-0000-0000-0000-000000000010",
+    "2",
+    "Restaurante Mesa S.A. de C.V.",
+    "RME240101ABC",
+    "admin@restaurantemesa.mx",
+    "2221234567",
+    "1",
+    "mensual",
+    "2026-09-07",
+    "2026-08-07 20:59:53+00:00"
+   ],
+   "muestra_tipo": "real",
+   "desc": [
+    "Dueño de una o más sucursales — cliente del SaaS"
    ]
   },
   {
@@ -2453,6 +2901,21 @@
      "de": "plataforma.owner",
      "col": "id_plan"
     }
+   ],
+   "muestra": [
+    "1",
+    "Starter",
+    "1",
+    "10",
+    "5",
+    "499.00",
+    "4990.00",
+    "1"
+   ],
+   "muestra_tipo": "real",
+   "desc": [
+    "Definición de los tres niveles de producto",
+    "1=Fuego, 2=Sazón, 3=Brasa"
    ]
   },
   {
@@ -2600,6 +3063,21 @@
      "de": "operacion.comanda",
      "col": "id_sucursal"
     }
+   ],
+   "muestra": [
+    "00000000-0000-0000-0000-000000000020",
+    "00000000-0000-0000-0000-000000000010",
+    "Mesa Angelópolis",
+    "Blvd. del Niño Poblano 2901, Reserva Territorial Atlixcáyotl",
+    "Puebla",
+    "2229876543",
+    "1",
+    "America/Mexico_City",
+    "2026-08-07 20:59:53+00:00"
+   ],
+   "muestra_tipo": "real",
+   "desc": [
+    "Cada local físico. Un owner puede tener N sucursales (Brasa)"
    ]
   },
   {
@@ -2662,6 +3140,18 @@
      "de": "plataforma.turno_instancia",
      "col": "id_turno"
     }
+   ],
+   "muestra": [
+    "00000000-0000-0000-0000-000000000040",
+    "00000000-0000-0000-0000-000000000020",
+    "Mañana",
+    "08:00:00",
+    "15:00:00",
+    "1"
+   ],
+   "muestra_tipo": "real",
+   "desc": [
+    "Definición de turnos por sucursal"
    ]
   },
   {
@@ -2772,6 +3262,21 @@
      "de": "operacion.comanda",
      "col": "id_instancia_turno"
     }
+   ],
+   "muestra": [
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-000000000040",
+    "00000000-0000-0000-0000-000000000020",
+    "2026-08-07",
+    "00000000-0000-0000-0000-000000000030",
+    "00000000-0000-0000-0000-000000000030",
+    "14",
+    "14",
+    "abierto"
+   ],
+   "muestra_tipo": "ejemplo",
+   "desc": [
+    "Cada vez que se abre un turno real en un día específico"
    ]
   },
   {
@@ -2827,7 +3332,20 @@
      "acol": "id_usuario"
     }
    ],
-   "refs": []
+   "refs": [],
+   "muestra": [
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-0000000000aa",
+    "00000000-0000-0000-0000-000000000030",
+    "14",
+    "14"
+   ],
+   "muestra_tipo": "ejemplo",
+   "desc": [
+    "Qué usuarios trabajaron en cada instancia de turno",
+    "Nota: candidata a revisar — info puede derivarse de",
+    "turno_instancia + usuario_sucursal"
+   ]
   },
   {
    "schema": "plataforma",
@@ -2943,6 +3461,20 @@
      "de": "operacion.pedido",
      "col": "id_mesero_confirma"
     }
+   ],
+   "muestra": [
+    "00000000-0000-0000-0000-000000000030",
+    "00000000-0000-0000-0000-000000000010",
+    "Carlos Mendoza",
+    "carlos@mesa.mx",
+    "‹oculto›",
+    "gerente",
+    "1",
+    "2026-08-07 20:59:53+00:00"
+   ],
+   "muestra_tipo": "real",
+   "desc": [
+    "Todos los perfiles del staff"
    ]
   },
   {
@@ -3005,7 +3537,19 @@
      "acol": "id_sucursal"
     }
    ],
-   "refs": []
+   "refs": [],
+   "muestra": [
+    "192C7B4F-7494-4CC1-B7DF-68D3CC7A3C48",
+    "00000000-0000-0000-0000-000000000031",
+    "00000000-0000-0000-0000-000000000020",
+    "2026-08-07",
+    null,
+    "1"
+   ],
+   "muestra_tipo": "real",
+   "desc": [
+    "Relación M:N — un usuario puede rotar entre sucursales"
+   ]
   }
  ],
  "fks": [

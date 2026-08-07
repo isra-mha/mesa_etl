@@ -12,8 +12,12 @@ Requiere el .env de la raíz, igual que la app (ver app/db.py).
 """
 
 import json
+import re
+import struct
 import sys
 from collections import Counter
+from datetime import date, datetime, timedelta, timezone
+from decimal import Decimal
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -23,6 +27,22 @@ from db import get_connection  # noqa: E402  (necesita el sys.path de arriba)
 
 SALIDA = RAIZ / "docs"
 PLANTILLA = RAIZ / "tools" / "esquema_template.html"
+DDL = RAIZ / "sql" / "01_schema"
+
+# Cada CREATE TABLE del DDL viene precedido de un bloque de comentario:
+#
+#     -- ============================================================
+#     --  4. PEDIDO_ITEM
+#     --  Cada línea de un pedido.
+#     --  Precio copiado al momento del pedido — integridad histórica.
+#     -- ============================================================
+#     CREATE TABLE pedido_item (
+#
+# De ahí sale la descripción de la tabla: la fuente es el DDL versionado,
+# así que editar el comentario actualiza la documentación.
+BLOQUE_DDL = re.compile(
+    r"--\s*={10,}\s*\n((?:\s*--.*\n)+?)\s*--\s*={10,}\s*\nCREATE TABLE (\w+)", re.M
+)
 
 # Orden y descripción de los módulos. El orden sigue al de sql/01_schema/.
 MODULOS = [
@@ -85,8 +105,162 @@ def formato_tipo(tipo, max_length, precision, escala):
     return tipo
 
 
+def descripciones_del_ddl():
+    """Devuelve {nombre_tabla: [líneas de descripción]} leídas de sql/01_schema/."""
+    descripciones = {}
+    for archivo in sorted(DDL.glob("0[1-6]_*.sql")):
+        for cuerpo, tabla in BLOQUE_DDL.findall(archivo.read_text(encoding="utf-8")):
+            lineas = [re.sub(r"^\s*--\s?", "", l).strip() for l in cuerpo.splitlines()]
+            lineas = [l for l in lineas if l]
+            # La primera línea es el título numerado ("4. PEDIDO_ITEM"), no descripción.
+            if lineas and re.match(r"^\d+\.", lineas[0]):
+                lineas = lineas[1:]
+            if lineas:
+                descripciones[tabla] = lineas
+    return descripciones
+
+
+# pyodbc no decodifica DATETIMEOFFSET (tipo ODBC -155) por su cuenta y varias
+# columnas del modelo lo usan, así que se registra un conversor propio.
+SQL_DATETIMEOFFSET = -155
+
+
+def convertir_datetimeoffset(valor):
+    anio, mes, dia, hora, minuto, seg, nanos, tz_h, tz_m = struct.unpack("<6hI2h", valor)
+    return datetime(anio, mes, dia, hora, minuto, seg, nanos // 1000,
+                    timezone(timedelta(hours=tz_h, minutes=tz_m)))
+
+
+# Columnas cuyo contenido no se publica aunque venga del seed.
+SENSIBLES = ("password", "hash", "token", "secret", "api_key")
+
+# Un valor más largo que esto se corta en la muestra.
+MAX_VALOR = 60
+
+
+def formato_valor(v):
+    """Convierte un valor de pyodbc a texto corto y legible."""
+    if v is None:
+        return None
+    if isinstance(v, bool):
+        return "1" if v else "0"
+    if isinstance(v, Decimal):
+        return f"{v:f}"
+    if isinstance(v, (datetime, date)):
+        return v.isoformat(sep=" ", timespec="seconds") if isinstance(v, datetime) else v.isoformat()
+    s = str(v).replace("\n", " ").strip()
+    return s[:MAX_VALOR] + "…" if len(s) > MAX_VALOR else s
+
+
+# SQL Server reescribe CHECK (estado IN ('a','b')) como ([estado]='b' OR [estado]='a'),
+# así que basta con recolectar los literales asociados a cada columna.
+RE_CHECK_VALOR = re.compile(r"\[(\w+)\]=N?'([^']*)'")
+
+# Valores de ejemplo por nombre de columna, de lo más específico a lo más genérico.
+EJEMPLOS_POR_NOMBRE = [
+    (r"email",                      "sofia@mesa.mx"),
+    (r"whatsapp|telefono",          "2221234567"),
+    (r"rfc",                        "RME240101ABC"),
+    (r"url|foto",                   "https://cdn.mesa.mx/platillo.jpg"),
+    (r"direccion",                  "Av. Juárez 123, Centro"),
+    (r"ciudad",                     "Puebla"),
+    (r"zona_horaria",               "America/Mexico_City"),
+    (r"modificador|comentario",     "sin cebolla, salsa aparte"),
+    (r"descripcion",                "Descripción breve del registro"),
+    (r"motivo|nota",                "Ajuste por merma de cocina"),
+    (r"nombre_empresa",             "Restaurante Mesa S.A. de C.V."),
+    (r"nombre|titulo",              "Ejemplo"),
+    (r"hora",                       "14"),
+    (r"capacidad|numero",           "4"),
+    (r"cantidad|unidades",          "2"),
+    (r"puntos",                     "120"),
+    (r"porcentaje",                 "12.50"),
+    (r"precio|costo|total|monto|subtotal|iva|propina|margen|ingreso", "185.00"),
+]
+
+EJEMPLOS_POR_TIPO = [
+    (r"^uniqueidentifier",  "00000000-0000-0000-0000-0000000000aa"),
+    (r"^bit",               "1"),
+    (r"^(tiny|small|big)?int", "1"),
+    (r"^datetimeoffset",    "2026-08-07 14:30:00-06:00"),
+    (r"^datetime",          "2026-08-07 14:30:00"),
+    (r"^date",              "2026-08-07"),
+    (r"^time",              "14:30:00"),
+    (r"^(var)?char|^n(var)?char|^text", "texto de ejemplo"),
+]
+
+
+def valores_permitidos(cur):
+    """{(schema, tabla, columna): [valores que acepta el CHECK]}"""
+    cur.execute("""
+        SELECT s.name, t.name, cc.definition
+        FROM sys.check_constraints cc
+        JOIN sys.tables t ON cc.parent_object_id = t.object_id
+        JOIN sys.schemas s ON t.schema_id = s.schema_id
+    """)
+    permitidos = {}
+    for schema, tabla, definicion in cur.fetchall():
+        for col, val in RE_CHECK_VALOR.findall(definicion):
+            permitidos.setdefault((schema, tabla, col), []).append(val)
+    return permitidos
+
+
+def valor_ejemplo(col, clave_tabla, permitidos, pk_reales, fks):
+    """Inventa un valor que ilustre el tipo y el dominio de la columna."""
+    nombre, tipo = col["n"], col["t"]
+    bajo = nombre.lower()
+
+    if any(p in bajo for p in ("password", "hash")):
+        return "$2b$12$…"
+    if any(p in bajo for p in SENSIBLES):
+        return "‹oculto›"
+
+    # 1. Si un CHECK restringe la columna, usar un valor que la base acepta.
+    opciones = permitidos.get((clave_tabla[0], clave_tabla[1], nombre))
+    if opciones:
+        return sorted(opciones)[0]
+
+    # 2. Si es FK y la tabla destino tiene una fila real, reusar ese id:
+    #    así los ejemplos quedan coherentes con el seed.
+    for fk in fks:
+        if fk["col"] == nombre:
+            real = pk_reales.get(fk["a"], {}).get(fk["acol"])
+            if real:
+                return real
+
+    # 3. Heurística por nombre y, si no, por tipo.
+    for patron, valor in EJEMPLOS_POR_NOMBRE:
+        if re.search(patron, bajo):
+            return valor
+    if tipo.startswith(("decimal", "numeric")):
+        escala = int(tipo.split(",")[1].rstrip(")"))
+        return f"185.{'0' * escala}" if escala else "185"
+    for patron, valor in EJEMPLOS_POR_TIPO:
+        if re.match(patron, tipo):
+            return valor
+    return "—"
+
+
+def fila_muestra(cur, schema, tabla, columnas):
+    """Devuelve la primera fila de la tabla como lista de strings, o None si está vacía."""
+    cur.execute(f"SELECT TOP 1 * FROM [{schema}].[{tabla}]")
+    fila = cur.fetchone()
+    if fila is None:
+        return None
+    nombres = [d[0] for d in cur.description]
+    valores = dict(zip(nombres, fila))
+    salida = []
+    for c in columnas:
+        if any(p in c["n"].lower() for p in SENSIBLES):
+            salida.append("‹oculto›")
+        else:
+            salida.append(formato_valor(valores.get(c["n"])))
+    return salida
+
+
 def extraer():
     conn = get_connection()
+    conn.add_output_converter(SQL_DATETIMEOFFSET, convertir_datetimeoffset)
     cur = conn.cursor()
 
     cur.execute(SQL_TABLAS)
@@ -114,12 +288,38 @@ def extraer():
         idx[(ps, pt)]["fks"].append({"col": pc, "a": destino, "acol": rc})
         idx[(rs, rt)]["refs"].append({"de": origen, "col": pc})
 
+    # Una fila real de cada tabla que tenga datos; donde no la hay, una inventada
+    # que ilustre el tipo de valor de cada columna.
+    permitidos = valores_permitidos(cur)
+    pk_reales = {}
+
+    for t in tablas:
+        t["muestra"] = fila_muestra(cur, t["schema"], t["nombre"], t["cols"]) if t["filas"] else None
+        t["muestra_tipo"] = "real" if t["muestra"] else None
+        if t["muestra"]:
+            clave = f"{t['schema']}.{t['nombre']}"
+            pk_reales[clave] = {c["n"]: v for c, v in zip(t["cols"], t["muestra"]) if v}
+
+    for t in tablas:
+        if t["muestra"]:
+            continue
+        t["muestra"] = [
+            valor_ejemplo(c, (t["schema"], t["nombre"]), permitidos, pk_reales, t["fks"])
+            for c in t["cols"]
+        ]
+        t["muestra_tipo"] = "ejemplo"
+
     conn.close()
     return tablas, fks
 
 
 def main():
     tablas, fks = extraer()
+    descripciones = descripciones_del_ddl()
+    for t in tablas:
+        t["desc"] = descripciones.get(t["nombre"], [])
+
+    sin_desc = [t["nombre"] for t in tablas if not t["desc"]]
     SALIDA.mkdir(exist_ok=True)
 
     payload = {
@@ -149,6 +349,8 @@ def main():
           f"{payload['totales']['fks']} FKs ({cruzadas} entre módulos)")
     for schema, n in sorted(por_schema.items()):
         print(f"  {schema:<12} {n}")
+    if sin_desc:
+        print(f"\n⚠ Sin descripción en el DDL: {', '.join(sin_desc)}")
     print(f"\nEscrito en {SALIDA.relative_to(RAIZ)}/: esquema.json, esquema.html")
 
 

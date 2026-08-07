@@ -1,3 +1,4 @@
+import bcrypt
 import streamlit as st
 from db import get_connection
 
@@ -128,20 +129,27 @@ def _validar_credenciales(email, password):
         conn   = get_connection()
         cursor = conn.cursor()
         cursor.execute("""
-            SELECT id_usuario, nombre, email, rol
+            SELECT id_usuario, nombre, email, rol, password_hash
             FROM plataforma.usuario
-            WHERE email = ? AND password_hash LIKE ? AND activo = 1
-        """, email, password)
+            WHERE email = ? AND activo = 1
+        """, email)
         row = cursor.fetchone()
         conn.close()
-        if row:
-            return {
-                'id':     str(row[0]),
-                'nombre': row[1],
-                'email':  row[2],
-                'rol':    row[3]
-            }
-        return None
+
+        if not row:
+            return None
+
+        # El hash bcrypt vive en la BD; la verificación se hace aquí,
+        # nunca comparando el hash dentro del SQL.
+        if not bcrypt.checkpw(password.encode("utf-8"), row[4].encode("utf-8")):
+            return None
+
+        return {
+            'id':     str(row[0]),
+            'nombre': row[1],
+            'email':  row[2],
+            'rol':    row[3]
+        }
     except Exception as e:
         st.error(f"Error de BD: {e}")
         return None
